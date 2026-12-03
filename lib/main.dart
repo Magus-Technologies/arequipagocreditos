@@ -39,6 +39,18 @@ void main() async {
   runApp(MyApp());
 }
 
+/// La sesión venció por inactividad (15 min en segundo plano). Además de cerrarla hay que cerrar las pantallas abiertas encima de la
+/// raíz: cerrar la sesión solo cambia lo que pinta [AppWrapper], que queda DEBAJO, y la persona seguía viendo «Cálculo de Pago» (o el
+/// inicio, si había entrado con su contraseña) ya sin usuario; al tocar «Adquirir servicio» salía «No se pudo obtener el ID del
+/// conductor» (3-dic, Yessenia). Solo si había alguien dentro: quien aún no entró (p. ej. a mitad de un registro, que lo saca del app
+/// para tomar fotos) no pierde su pantalla.
+Future<void> cerrarSesionPorInactividad(AuthProvider auth, NavigatorState? navegador) async {
+  if (auth.currentUser != null) {
+    navegador?.popUntil((route) => route.isFirst);
+  }
+  await auth.logout(clearBiometric: false);
+}
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -105,7 +117,7 @@ class _AppWrapperState extends State<AppWrapper> with WidgetsBindingObserver {
         _pausedAt = null;
         final auth = context.read<AuthProvider>();
         if (elapsed.inMinutes >= AuthProvider.sessionTimeoutMinutes) {
-          auth.logout(clearBiometric: false);
+          cerrarSesionPorInactividad(auth, NotificationService.navigatorKey.currentState);
         } else if (elapsed.inSeconds >= AuthProvider.lockAfterSeconds &&
             auth.isAuthenticated &&
             auth.hasUsableAccessMethod) {
