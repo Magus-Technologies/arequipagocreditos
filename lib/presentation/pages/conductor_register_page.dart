@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/constants/api_constants.dart';
 import '../../core/constants/app_constants.dart';
+import '../../core/utils/documentos_registro_conductor.dart';
 import '../../data/models/izipay_models.dart';
 import '../../data/models/verificacion_registro_model.dart';
 import '../../theme/app_theme.dart';
@@ -97,6 +98,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
   File? _docIdentidadReverso;
   File? _licenciaAnverso;
   File? _licenciaReverso;
+  File? _docRecibo;
   File? _fotoPerfil;
   // El pago de inscripción solo se registra al contado: no se ofrece financiarlo, por eso queda fijo en 'contado'.
   // Cómo se paga (Caja Arequipa o IziPay) se elige en el último paso (_metodoPago).
@@ -208,10 +210,16 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
         }
         return null;
       case _pasoDocumentos:
-        if (_docIdentidadAnverso == null) return 'Adjunta el anverso de tu DNI';
-        if (_docIdentidadReverso == null) return 'Adjunta el reverso de tu DNI';
-        if (_licenciaAnverso == null)     return 'Adjunta el anverso de tu licencia de conducir';
-        if (_licenciaReverso == null)     return 'Adjunta el reverso de tu licencia de conducir';
+        final falta = faltaEnDocumentosConductor(
+          esIOS: Platform.isIOS,
+          dniAnverso: _docIdentidadAnverso != null,
+          dniReverso: _docIdentidadReverso != null,
+          licenciaAnverso: _licenciaAnverso != null,
+          licenciaReverso: _licenciaReverso != null,
+          recibo: _docRecibo != null,
+          fotoPerfil: _fotoPerfil != null,
+        );
+        if (falta != null) return falta;
         if (!_aceptaTerminos) return 'Debes autorizar el tratamiento de datos personales';
         return null;
       case _pasoPago:
@@ -596,6 +604,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
           if (type == 'dni_reverso') _docIdentidadReverso = file;
           if (type == 'licencia_anverso') _licenciaAnverso = file;
           if (type == 'licencia_reverso') _licenciaReverso = file;
+          if (type == 'recibo') _docRecibo = file;
         });
       }
     } finally {
@@ -646,6 +655,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
     if (_docIdentidadReverso != null) files['doc_identidad_reverso'] = _docIdentidadReverso!;
     if (_licenciaAnverso != null) files['licencia'] = _licenciaAnverso!;
     if (_licenciaReverso != null) files['licencia_reverso'] = _licenciaReverso!;
+    if (_docRecibo != null) files['doc_recibo_servicios'] = _docRecibo!;
     if (_fotoPerfil != null) files['foto_perfil'] = _fotoPerfil!;
     if (pagaAlRegistrarse && _metodoPago == PagoInscripcionRegistro.metodoIzipay && _capturaPago != null) {
       files['captura_pago'] = _capturaPago!;
@@ -1089,7 +1099,8 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
             _buildModernFileTile('DNI (Reverso)', _docIdentidadReverso, () => _pickFile('dni_reverso')),
             _buildModernFileTile('Licencia de Conducir (Anverso)', _licenciaAnverso, () => _pickFile('licencia_anverso')),
             _buildModernFileTile('Licencia de Conducir (Reverso)', _licenciaReverso, () => _pickFile('licencia_reverso')),
-            _buildModernFileTile('Foto de Perfil (Opcional)', _fotoPerfil, () => _pickImage('perfil')),
+            _buildModernFileTile(Platform.isIOS ? 'Recibo de Luz/Agua (Opcional)' : 'Recibo de Luz o Agua', _docRecibo, () => _pickFile('recibo')),
+            _buildModernFileTile(Platform.isIOS ? 'Foto de Perfil (Opcional)' : 'Foto de Perfil (Rostro claro)', _fotoPerfil, () => _pickImage('perfil')),
             const SizedBox(height: 20),
             _buildInfoNote('En el siguiente paso pagarás tu inscripción y enviarás tu solicitud. Nuestro equipo la revisará junto con tu pago.'),
             const SizedBox(height: 20),
