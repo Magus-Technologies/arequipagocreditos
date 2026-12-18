@@ -205,11 +205,11 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
       appBar: AppBar(
         title: const Text(
           'Cálculo de Pago',
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppTheme.navy, fontWeight: FontWeight.bold),
         ),
         backgroundColor: AppTheme.primary,
         // Negro sobre el amarillo de marca: en blanco el texto no se lee.
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: AppTheme.navy),
       ),
       body: SafeArea(child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -274,7 +274,7 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
                     ? null
                     : () => _confirmarFinanciamiento(provider, cuotaInicial, montoCuota, precio),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: precio <= 0 ? Colors.grey.shade400 : Colors.black87,
+                  backgroundColor: precio <= 0 ? Colors.grey.shade400 : AppTheme.navy,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
@@ -397,7 +397,7 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
                 ),
                 Text(
                   '$_simboloMoneda ${precio.toStringAsFixed(2)}',
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.blue),
+                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppTheme.navy),
                 ),
               ],
             ),
@@ -411,9 +411,9 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.blue.shade50,
+        color: AppTheme.navy.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.blue.shade200),
+        border: Border.all(color: AppTheme.navy.withValues(alpha: 0.18)),
       ),
       child: Column(
         children: [
@@ -431,7 +431,7 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
               Text('$_selectedCuotas cuotas ${detalle.frecuenciaPago}:', style: const TextStyle(fontWeight: FontWeight.w600)),
               Text(
                 '$_simboloMoneda ${montoCuota.toStringAsFixed(2)} c/u',
-                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blue),
+                style: const TextStyle(fontWeight: FontWeight.bold, color: AppTheme.navy),
               ),
             ],
           ),
@@ -454,7 +454,7 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
               valor,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                color: destacado ? Colors.blue : Colors.black87,
+                color: destacado ? AppTheme.navy : AppTheme.navy,
               ),
             ),
           ],
@@ -465,9 +465,9 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.blue.shade50,
+        color: AppTheme.navy.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.blue.shade200),
+        border: Border.all(color: AppTheme.navy.withValues(alpha: 0.18)),
       ),
       child: Column(
         children: [
@@ -563,7 +563,7 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
                   Text(title,
                       style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: isSelected ? Colors.amber.shade800 : Colors.black87)),
+                          color: isSelected ? Colors.amber.shade800 : AppTheme.navy)),
                   Text(subtitle, style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
                 ],
               ),
@@ -626,7 +626,7 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
               },
               selectedColor: AppTheme.primary,
               labelStyle: TextStyle(
-                color: isSel ? Colors.black : Colors.black87,
+                color: isSel ? AppTheme.navy : AppTheme.navy,
                 fontWeight: isSel ? FontWeight.bold : FontWeight.normal,
               ),
             );
@@ -658,7 +658,7 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
               const Text('% de inicial', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
               Text(
                 '${_selectedPorcentajeInicial.toStringAsFixed(0)}%',
-                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.blue),
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppTheme.navy),
               ),
             ],
           ),
@@ -682,7 +682,7 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
 
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: Colors.blue.shade50, borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(color: AppTheme.navy.withValues(alpha: 0.05), borderRadius: BorderRadius.circular(12)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -711,7 +711,7 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
                   Text('${_frecuenciasMap[_selectedFrecuenciaPagoId]} por cuota (c/10%):',
                       style: const TextStyle(fontWeight: FontWeight.w600)),
                   Text('$_simboloMoneda ${montoCuota.toStringAsFixed(2)}',
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.blue)),
+                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy)),
                 ],
               ),
               const Divider(height: 20),
@@ -721,7 +721,7 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
                   const Text('Total:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
                   Text(
                     '$_simboloMoneda ${(cuotaInicial + montoCuota * _selectedCuotas).toStringAsFixed(2)}',
-                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87),
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.navy),
                   ),
                 ],
               ),
@@ -806,7 +806,7 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
               },
               selectedColor: AppTheme.primary,
               labelStyle: TextStyle(
-                color: isSel ? Colors.black : Colors.black87,
+                color: isSel ? AppTheme.navy : AppTheme.navy,
                 fontWeight: isSel ? FontWeight.bold : FontWeight.normal,
               ),
             );
@@ -828,7 +828,7 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
   Color _colorDeNombre(String nombre) {
     final n = nombre.toUpperCase();
     if (n.contains('NEGRO') || n.contains('BLACK') || n.contains('MEDIANOCHE') || n.contains('OCASO')) {
-      return Colors.black;
+      return AppTheme.navy;
     }
     if (n.contains('BLANCO') || n.contains('WHITE') || n.contains('NIEVE')) return Colors.white;
     if (n.contains('GRIS') || n.contains('PLATA') || n.contains('GREY') || n.contains('GRAY')) {
@@ -900,20 +900,20 @@ class _CalculoFinanciamientoPageState extends State<CalculoFinanciamientoPage> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.blue.shade50,
+              color: AppTheme.navy.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: Colors.blue.shade200),
+              border: Border.all(color: AppTheme.navy.withValues(alpha: 0.18)),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.info_outline, size: 18, color: Colors.blue.shade700),
+                Icon(Icons.info_outline, size: 18, color: AppTheme.navy),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     'Tu inicial se paga con un código propio, válido por 24 horas: lo verás al confirmar y quedará en tus órdenes de pago.\n'
                     'Realiza el pago en cualquier agente Caja Arequipa.',
-                    style: TextStyle(fontSize: 13, color: Colors.blue.shade800),
+                    style: TextStyle(fontSize: 13, color: AppTheme.navy),
                   ),
                 ),
               ],

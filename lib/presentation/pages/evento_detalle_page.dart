@@ -117,7 +117,7 @@ class _EventoDetallePageState extends State<EventoDetallePage> {
     final etiqueta = Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: realizado ? Colors.grey.shade200 : Colors.black,
+        color: realizado ? Colors.grey.shade200 : AppTheme.navy,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
@@ -166,7 +166,7 @@ class _EventoDetallePageState extends State<EventoDetallePage> {
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(color: AppTheme.primary.withValues(alpha: 0.25), borderRadius: BorderRadius.circular(10)),
-          child: Icon(icono, size: 18, color: Colors.black87),
+          child: Icon(icono, size: 18, color: AppTheme.navy),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -212,7 +212,7 @@ class _EventoDetallePageState extends State<EventoDetallePage> {
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EventoMisTicketsPage())),
                 icon: const Icon(Icons.confirmation_number_outlined, size: 18),
                 label: const Text('Ver mis tickets'),
-                style: TextButton.styleFrom(foregroundColor: Colors.black),
+                style: TextButton.styleFrom(foregroundColor: AppTheme.navy),
               ),
             ],
           ],
@@ -231,10 +231,10 @@ class _EventoDetallePageState extends State<EventoDetallePage> {
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xFFFFE867), AppTheme.primary],
+                colors: [AppTheme.primaryClaro, AppTheme.primary],
               ),
             ),
-            child: const Icon(Icons.celebration_rounded, size: 64, color: Colors.black87),
+            child: const Icon(Icons.celebration_rounded, size: 64, color: AppTheme.navy),
           )
         : ConstrainedBox(
             constraints: const BoxConstraints(maxHeight: 460),

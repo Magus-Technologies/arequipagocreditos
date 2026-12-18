@@ -101,7 +101,7 @@ class BeneficioCard extends StatelessWidget {
                     )
                   : Icon(
                       Icons.card_giftcard,
-                      color: AppTheme.primary,
+                      color: AppTheme.navy,
                       size: 32,
                     ),
             ),
@@ -119,7 +119,7 @@ class BeneficioCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  color: AppTheme.navy,
                 ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -209,7 +209,7 @@ class BeneficioCard extends StatelessWidget {
                 ? segunVariante
                 : '${beneficio.moneda} ${beneficio.pagoInscripcion!.toStringAsFixed(2)}',
             Icons.app_registration,
-            AppTheme.primary,
+            AppTheme.navy,
           ),
         ],
       ],
@@ -280,7 +280,7 @@ class BeneficioCard extends StatelessWidget {
           onPressed: onTap,
           style: TextButton.styleFrom(
             backgroundColor: AppTheme.primary.withAlpha((0.1 * 255).toInt()),
-            foregroundColor: Colors.black87,
+            foregroundColor: AppTheme.navy,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),

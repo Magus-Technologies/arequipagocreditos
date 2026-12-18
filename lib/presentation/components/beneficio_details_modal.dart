@@ -162,7 +162,7 @@ class _BeneficioDetailsModalState extends State<BeneficioDetailsModal> {
               icon: const Icon(Icons.description_outlined, size: 16),
               label: const Text('Ficha técnica', style: TextStyle(fontSize: 12)),
               style: TextButton.styleFrom(
-                foregroundColor: Colors.black87,
+                foregroundColor: AppTheme.navy,
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 minimumSize: const Size(0, 36),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -362,7 +362,7 @@ class _BeneficioDetailsModalState extends State<BeneficioDetailsModal> {
             color: selected ? AppTheme.primary.withAlpha((0.12 * 255).toInt()) : Colors.white,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: selected ? Colors.black : Colors.grey.shade300,
+              color: selected ? AppTheme.navy : Colors.grey.shade300,
               width: selected ? 2 : 1,
             ),
           ),
@@ -404,7 +404,7 @@ class _BeneficioDetailsModalState extends State<BeneficioDetailsModal> {
                       Text(
                         'Al contado: ${variante.monedaSimbolo} ${variante.precioContado!.toStringAsFixed(2)}',
                         key: Key('variante_contado_${variante.varianteId}'),
-                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.black87),
+                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTheme.navy),
                       ),
                       Text(
                         'Financiado: ${variante.monedaSimbolo} ${variante.montoTotal.toStringAsFixed(2)}',
@@ -501,7 +501,7 @@ class _BeneficioDetailsModalState extends State<BeneficioDetailsModal> {
                         icon: const Icon(Icons.description_outlined, size: 16),
                         label: const Text('Ver ficha técnica', style: TextStyle(fontSize: 12)),
                         style: TextButton.styleFrom(
-                          foregroundColor: Colors.black87,
+                          foregroundColor: AppTheme.navy,
                           padding: EdgeInsets.zero,
                           minimumSize: const Size(0, 32),
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -513,7 +513,7 @@ class _BeneficioDetailsModalState extends State<BeneficioDetailsModal> {
               ),
               Icon(
                 selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
-                color: selected ? Colors.black : Colors.black26,
+                color: selected ? AppTheme.navy : Colors.black26,
               ),
             ],
           ),

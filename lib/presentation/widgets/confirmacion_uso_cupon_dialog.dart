@@ -69,7 +69,7 @@ class _ConfirmacionUsoCuponDialogState extends State<ConfirmacionUsoCuponDialog>
             const SizedBox(height: 12),
             const Text(
               'Confirmar Uso de Cupón',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.black87),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppTheme.navy),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 4),
@@ -95,7 +95,7 @@ class _ConfirmacionUsoCuponDialogState extends State<ConfirmacionUsoCuponDialog>
                     decoration: BoxDecoration(color: AppTheme.primary, borderRadius: BorderRadius.circular(12)),
                     child: Text(
                       'Cupón N.° ${cupon.numeroFormateado}',
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.black87),
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppTheme.navy),
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -106,7 +106,7 @@ class _ConfirmacionUsoCuponDialogState extends State<ConfirmacionUsoCuponDialog>
                       Expanded(
                         child: Text(
                           cupon.nombreEstablecimiento,
-                          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.black87),
+                          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: AppTheme.navy),
                         ),
                       ),
                     ],
@@ -159,10 +159,10 @@ class _ConfirmacionUsoCuponDialogState extends State<ConfirmacionUsoCuponDialog>
                     ),
                   ],
                   const SizedBox(height: 10),
-                  _linea(Icons.qr_code_2, 'Código: se generará al confirmar', Colors.black87),
+                  _linea(Icons.qr_code_2, 'Código: se generará al confirmar', AppTheme.navy),
                   if (usosRestantes != null) ...[
                     const SizedBox(height: 6),
-                    _linea(Icons.refresh, 'Usos restantes: $usosRestantes', Colors.blue.shade700),
+                    _linea(Icons.refresh, 'Usos restantes: $usosRestantes', AppTheme.navy),
                   ],
                   const SizedBox(height: 6),
                   _linea(Icons.schedule, 'Válido por 24 horas', Colors.orange.shade800),
@@ -174,19 +174,19 @@ class _ConfirmacionUsoCuponDialogState extends State<ConfirmacionUsoCuponDialog>
               width: double.infinity,
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: Colors.blue.shade50,
+                color: AppTheme.navy.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.blue.shade100),
+                border: Border.all(color: AppTheme.navy.withValues(alpha: 0.10)),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.info_outline, size: 16, color: Colors.blue.shade700),
+                  Icon(Icons.info_outline, size: 16, color: AppTheme.navy),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       cupon.condiciones ?? 'Válido según términos y condiciones.',
-                      style: TextStyle(fontSize: 12, color: Colors.blue.shade800),
+                      style: TextStyle(fontSize: 12, color: AppTheme.navy),
                     ),
                   ),
                 ],
@@ -213,7 +213,7 @@ class _ConfirmacionUsoCuponDialogState extends State<ConfirmacionUsoCuponDialog>
                     onPressed: _confirmado ? null : _confirmar,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppTheme.primary,
-                      foregroundColor: Colors.black87,
+                      foregroundColor: AppTheme.navy,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       elevation: 2,

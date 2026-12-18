@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../theme/app_theme.dart';
 
 /// Punto de entrada principal de la app luego del login: una barra de
 /// navegación inferior fija (Inicio/Beneficios/Servicios/Documentos/Más)
@@ -86,7 +87,7 @@ class _MainShellPageState extends State<MainShellPage> {
         onTap: (i) => setState(() => _currentIndex = i),
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: Colors.black87,
+        selectedItemColor: AppTheme.navy,
         unselectedItemColor: Colors.grey.shade400,
         selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 11),
         unselectedLabelStyle: const TextStyle(fontSize: 11),

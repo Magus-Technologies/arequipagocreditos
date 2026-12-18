@@ -53,7 +53,7 @@ class _EventosPageState extends State<EventosPage> {
         backgroundColor: const Color(0xFFF5F6F8),
         appBar: AppBar(
           backgroundColor: AppTheme.brandYellow,
-          foregroundColor: Colors.black,
+          foregroundColor: AppTheme.navy,
           elevation: 0,
           title: const Text('Eventos', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
           actions: [
@@ -67,9 +67,9 @@ class _EventosPageState extends State<EventosPage> {
             ),
           ],
           bottom: const TabBar(
-            indicatorColor: Colors.black,
+            indicatorColor: AppTheme.navy,
             indicatorWeight: 3,
-            labelColor: Colors.black,
+            labelColor: AppTheme.navy,
             unselectedLabelColor: Colors.black54,
             labelStyle: TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
             tabs: [
@@ -156,7 +156,7 @@ class _EventosPageState extends State<EventosPage> {
               key: const Key('eventos_reintentar'),
               onPressed: _recargar,
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.black,
+                backgroundColor: AppTheme.navy,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
@@ -235,7 +235,7 @@ class EventoListaTarjeta extends StatelessWidget {
                     right: 12,
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(color: Colors.black87, borderRadius: BorderRadius.circular(20)),
+                      decoration: BoxDecoration(color: AppTheme.navy, borderRadius: BorderRadius.circular(20)),
                       child: const Text(
                         'REALIZADO',
                         style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 0.8, color: Colors.white),
@@ -250,7 +250,7 @@ class EventoListaTarjeta extends StatelessWidget {
                     child: Container(
                       key: Key('evento_privado_${evento.id}'),
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(color: Colors.black87, borderRadius: BorderRadius.circular(20)),
+                      decoration: BoxDecoration(color: AppTheme.navy, borderRadius: BorderRadius.circular(20)),
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -376,11 +376,11 @@ class EventoListaTarjeta extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFFFE867), AppTheme.primary],
+          colors: [AppTheme.primaryClaro, AppTheme.primary],
         ),
       ),
       alignment: Alignment.center,
-      child: const Icon(Icons.celebration_rounded, size: 56, color: Colors.black87),
+      child: const Icon(Icons.celebration_rounded, size: 56, color: AppTheme.navy),
     );
   }
 }

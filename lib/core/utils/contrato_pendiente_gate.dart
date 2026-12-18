@@ -4,6 +4,7 @@ import '../../domain/entities/financiamiento_entity.dart';
 import '../../presentation/pages/signature/firma_documento_page.dart';
 import '../../presentation/providers/auth_provider.dart';
 import '../../presentation/providers/financiamiento_provider.dart';
+import '../../theme/app_theme.dart';
 
 class ContratoPendienteGate {
   static bool _dialogMostradoEnSesion = false;
@@ -83,7 +84,7 @@ class ContratoPendienteGate {
               child: ElevatedButton(
                 onPressed: () => Navigator.pop(dialogContext, true),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black87,
+                  backgroundColor: AppTheme.navy,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),

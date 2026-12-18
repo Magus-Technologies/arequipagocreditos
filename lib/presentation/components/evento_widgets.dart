@@ -101,14 +101,14 @@ class EventoAceptacionCheckbox extends StatelessWidget {
                 key: const Key('evento_acepta_terminos'),
                 value: value,
                 onChanged: (v) => onChanged(v ?? !value),
-                activeColor: Colors.black,
+                activeColor: AppTheme.navy,
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
                 texto,
-                style: const TextStyle(fontSize: 13, color: Colors.black87, height: 1.4),
+                style: const TextStyle(fontSize: 13, color: AppTheme.navy, height: 1.4),
               ),
             ),
           ],
@@ -141,7 +141,7 @@ class EventoBotonPrincipal extends StatelessWidget {
       child: ElevatedButton(
         onPressed: cargando ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.black,
+          backgroundColor: AppTheme.navy,
           foregroundColor: Colors.white,
           disabledBackgroundColor: Colors.grey.shade300,
           disabledForegroundColor: Colors.grey.shade600,
@@ -186,7 +186,7 @@ class EventoBotonComprar extends StatelessWidget {
     required this.onPressed,
   });
 
-  static const Color _amarilloClaro = Color(0xFFFFE867);
+  static const Color _amarilloClaro = AppTheme.primaryClaro;
 
   @override
   Widget build(BuildContext context) {
@@ -231,7 +231,7 @@ class EventoBotonComprar extends StatelessWidget {
                   Container(
                     height: 38,
                     width: 38,
-                    decoration: const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+                    decoration: const BoxDecoration(color: AppTheme.navy, shape: BoxShape.circle),
                     child: const Icon(Icons.confirmation_number_rounded, size: 20, color: AppTheme.primary),
                   ),
                   const SizedBox(width: 12),
@@ -244,7 +244,7 @@ class EventoBotonComprar extends StatelessWidget {
                           texto,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Colors.black),
+                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppTheme.navy),
                         ),
                         if (subtexto != null)
                           Text(
@@ -257,7 +257,7 @@ class EventoBotonComprar extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  const Icon(Icons.arrow_forward_rounded, size: 22, color: Colors.black),
+                  const Icon(Icons.arrow_forward_rounded, size: 22, color: AppTheme.navy),
                 ],
               ),
             ),
@@ -321,7 +321,7 @@ class EventoBotonMapa extends StatelessWidget {
         icon: const Icon(Icons.directions_rounded, size: 20),
         label: const Text('Cómo llegar', style: TextStyle(fontWeight: FontWeight.bold)),
         style: OutlinedButton.styleFrom(
-          foregroundColor: Colors.black,
+          foregroundColor: AppTheme.navy,
           backgroundColor: Colors.white,
           side: BorderSide(color: Colors.grey.shade300),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -357,7 +357,7 @@ class EventoTarjeta extends StatelessWidget {
 PreferredSizeWidget eventoAppBar(String titulo) {
   return AppBar(
     backgroundColor: AppTheme.brandYellow,
-    foregroundColor: Colors.black,
+    foregroundColor: AppTheme.navy,
     elevation: 0,
     title: Text(titulo, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
   );

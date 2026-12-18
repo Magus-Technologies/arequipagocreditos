@@ -349,7 +349,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
               decoration: const BoxDecoration(color: AppTheme.primary, shape: BoxShape.circle),
               child: Icon(
                 verificacion.eliminado ? Icons.person_off_outlined : Icons.how_to_reg_outlined,
-                color: Colors.black,
+                color: AppTheme.navy,
                 size: 30,
               ),
             ),
@@ -357,7 +357,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
             Text(
               verificacion.titulo,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy),
             ),
             const SizedBox(height: 10),
             Text(
@@ -376,7 +376,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
               key: const Key('registro_ya_registrado_entendido'),
               onPressed: () => Navigator.of(dialogContext).pop(),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.black,
+                backgroundColor: AppTheme.navy,
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
@@ -516,7 +516,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(primary: Colors.black87),
+            colorScheme: const ColorScheme.light(primary: AppTheme.navy),
           ),
           child: child!,
         );
@@ -796,13 +796,13 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
           children: [
             IconButton(
               onPressed: _prevStep,
-              icon: const Icon(Icons.arrow_back_ios_new, size: 20, color: Colors.black),
+              icon: const Icon(Icons.arrow_back_ios_new, size: 20, color: AppTheme.navy),
             ),
             const Expanded(
               child: Text(
                 'Registro de Conductor',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy),
               ),
             ),
             const SizedBox(width: 48),
@@ -833,9 +833,9 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
                       height: 30,
                       width: 30,
                       decoration: BoxDecoration(
-                        color: isActive ? Colors.black : Colors.white.withValues(alpha: 0.3),
+                        color: isActive ? AppTheme.navy : Colors.white.withValues(alpha: 0.3),
                         shape: BoxShape.circle,
-                        border: Border.all(color: isActive ? Colors.black : Colors.black12, width: 2),
+                        border: Border.all(color: isActive ? AppTheme.navy : Colors.black12, width: 2),
                       ),
                       child: Center(
                         child: Text(
@@ -852,7 +852,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
                       Expanded(
                         child: Container(
                           height: 3,
-                          color: stepNum < _currentStep ? Colors.black : Colors.black12,
+                          color: stepNum < _currentStep ? AppTheme.navy : Colors.black12,
                         ),
                       ),
                   ],
@@ -863,7 +863,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
           if (!keyboardOpen) const SizedBox(height: 16),
           Text(
             _getStepSubtitle(),
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.black87),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppTheme.navy),
           ),
         ],
       ),
@@ -911,7 +911,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
           children: [
             const Text(
               'Selecciona la plataforma en la que trabajas:',
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.black87),
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppTheme.navy),
             ),
             const SizedBox(height: 16),
             _buildPlataformaCards(catalogos),
@@ -1132,19 +1132,19 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.blue.shade50,
+        color: AppTheme.navy.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.blue.shade200),
+        border: Border.all(color: AppTheme.navy.withValues(alpha: 0.18)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_outline, size: 18, color: Colors.blue.shade700),
+          Icon(Icons.info_outline, size: 18, color: AppTheme.navy),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               text,
-              style: TextStyle(fontSize: 13, color: Colors.blue.shade800),
+              style: TextStyle(fontSize: 13, color: AppTheme.navy),
             ),
           ),
         ],
@@ -1162,7 +1162,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
         ),
         child: const Row(
           children: [
-            Icon(Icons.smartphone_outlined, color: Colors.black87, size: 22),
+            Icon(Icons.smartphone_outlined, color: AppTheme.navy, size: 22),
             SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -1219,7 +1219,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
                 color: selected ? Colors.black.withValues(alpha: 0.04) : Colors.white,
                 borderRadius: BorderRadius.circular(15),
                 border: Border.all(
-                  color: selected ? Colors.black : Colors.grey[300]!,
+                  color: selected ? AppTheme.navy : Colors.grey[300]!,
                   width: selected ? 2 : 1,
                 ),
               ),
@@ -1235,7 +1235,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
                   ),
                   Icon(
                     selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
-                    color: selected ? Colors.black : Colors.black26,
+                    color: selected ? AppTheme.navy : Colors.black26,
                   ),
                 ],
               ),
@@ -1304,7 +1304,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
   Widget _buildSectionTitle(String title) {
     return Text(
       title,
-      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17, color: Colors.black),
+      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17, color: AppTheme.navy),
     );
   }
 
@@ -1318,7 +1318,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
         labelStyle: const TextStyle(color: Colors.black45),
         helperText: helperText,
         helperStyle: const TextStyle(fontSize: 11, color: Colors.black45),
-        prefixIcon: Icon(icon, color: Colors.black87, size: 22),
+        prefixIcon: Icon(icon, color: AppTheme.navy, size: 22),
         filled: true,
         fillColor: Colors.grey[100],
         border: OutlineInputBorder(
@@ -1331,7 +1331,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(color: AppTheme.primary, width: 2),
+          borderSide: BorderSide(color: AppTheme.navy, width: 2),
         ),
       ),
     );
@@ -1360,7 +1360,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
           TextButton(
             key: const Key('ubicacion_reintentar'),
             onPressed: _cargarUbicacionesPlataforma,
-            child: const Text('Reintentar', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+            child: const Text('Reintentar', style: TextStyle(color: AppTheme.navy, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -1444,7 +1444,7 @@ class _ConductorRegisterPageState extends State<ConductorRegisterPage> {
                 child: ElevatedButton(
                   onPressed: ocupado ? null : _nextStep,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black,
+                    backgroundColor: AppTheme.navy,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                     elevation: 0,

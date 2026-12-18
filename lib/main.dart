@@ -11,6 +11,7 @@ import 'package:provider/provider.dart';
 import 'dependency_injection.dart';
 import 'presentation/providers/auth_provider.dart';
 import 'package:arequipagocreditos/presentation/pages/signature/firma_documento_page.dart';
+import 'theme/app_theme.dart';
 
 // Manejador de mensajes en segundo plano (debe estar fuera de cualquier clase)
 @pragma('vm:entry-point')
@@ -61,7 +62,7 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'CREDIGO DRIVERS',
-        theme: ThemeData(primarySwatch: Colors.red),
+        theme: AppTheme.lightTheme,
         navigatorKey: NotificationService.navigatorKey,
         home: AppWrapper(),
       ),
@@ -174,7 +175,7 @@ class _AppWrapperState extends State<AppWrapper> with WidgetsBindingObserver {
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.black87,
+                backgroundColor: AppTheme.navy,
                 foregroundColor: Colors.white,
               ),
               onPressed: () async {

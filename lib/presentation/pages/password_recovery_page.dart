@@ -131,7 +131,7 @@ class _PasswordRecoveryPageState extends State<PasswordRecoveryPage> {
                               child: IconButton(
                                 icon: const Icon(
                                   Icons.arrow_back_ios_new,
-                                  color: Colors.black87,
+                                  color: AppTheme.navy,
                                   size: 20,
                                 ),
                                 onPressed: () => Navigator.pop(context),
@@ -144,7 +144,7 @@ class _PasswordRecoveryPageState extends State<PasswordRecoveryPage> {
                                 style: TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.black87,
+                                  color: AppTheme.navy,
                                 ),
                               ),
                             ),
@@ -164,7 +164,7 @@ class _PasswordRecoveryPageState extends State<PasswordRecoveryPage> {
                               Icon(
                                 Icons.lock_clock,
                                 size: 48,
-                                color: Colors.black87,
+                                color: AppTheme.navy,
                               ),
                               const SizedBox(height: 12),
                               const Text(
@@ -172,7 +172,7 @@ class _PasswordRecoveryPageState extends State<PasswordRecoveryPage> {
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.black87,
+                                  color: AppTheme.navy,
                                 ),
                               ),
                               const SizedBox(height: 8),
@@ -180,7 +180,7 @@ class _PasswordRecoveryPageState extends State<PasswordRecoveryPage> {
                                 'Ingresa tu DNI para validar tu identidad',
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: Colors.black87,
+                                  color: AppTheme.navy,
                                 ),
                                 textAlign: TextAlign.center,
                               ),
@@ -258,15 +258,15 @@ class _PasswordRecoveryPageState extends State<PasswordRecoveryPage> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.blue.shade50,
+                color: AppTheme.navy.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.blue.shade200),
+                border: Border.all(color: AppTheme.navy.withValues(alpha: 0.18)),
               ),
               child: Row(
                 children: [
                   Icon(
                     Icons.info_outline,
-                    color: Colors.blue.shade600,
+                    color: AppTheme.navy,
                     size: 24,
                   ),
                   const SizedBox(width: 12),
@@ -278,7 +278,7 @@ class _PasswordRecoveryPageState extends State<PasswordRecoveryPage> {
                           'Proceso de recuperación',
                           style: TextStyle(
                             fontSize: 14,
-                            color: Colors.blue.shade700,
+                            color: AppTheme.navy,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -287,7 +287,7 @@ class _PasswordRecoveryPageState extends State<PasswordRecoveryPage> {
                           'Validaremos tu DNI y te enviaremos un código de verificación',
                           style: TextStyle(
                             fontSize: 12,
-                            color: Colors.blue.shade600,
+                            color: AppTheme.navy,
                           ),
                         ),
                       ],
@@ -302,7 +302,7 @@ class _PasswordRecoveryPageState extends State<PasswordRecoveryPage> {
               onPressed: _isLoading ? null : _validateDni,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppTheme.primary,
-                foregroundColor: Colors.black87,
+                foregroundColor: AppTheme.navy,
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),

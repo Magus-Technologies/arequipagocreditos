@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../pages/evento_mis_tickets_page.dart';
 import '../pages/eventos_page.dart';
 import '../providers/evento_provider.dart';
+import '../../theme/app_theme.dart';
 
 /// Pastilla chica y translúcida (la misma en el inicio y en la bienvenida): ícono + una palabra.
 class _Pastilla extends StatelessWidget {
@@ -27,9 +28,9 @@ class _Pastilla extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icono, size: 13, color: Colors.black87),
+              Icon(icono, size: 13, color: AppTheme.navy),
               const SizedBox(width: 5),
-              Text(texto, style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Colors.black87)),
+              Text(texto, style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppTheme.navy)),
             ],
           ),
         ),

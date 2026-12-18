@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/constants/api_constants.dart';
+import '../../core/utils/descargar_documento.dart';
 import '../../theme/app_theme.dart';
 
 class PdfViewerPage extends StatefulWidget {
@@ -80,7 +81,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
         title: Text(
           widget.title,
           style: const TextStyle(
-            color: Colors.black,
+            color: AppTheme.navy,
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
@@ -88,19 +89,34 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
           overflow: TextOverflow.ellipsis,
         ),
         backgroundColor: AppTheme.primary,
-        foregroundColor: Colors.black,
+        foregroundColor: AppTheme.navy,
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
+        actions: [
+          if (localPath != null)
+            IconButton(
+              key: const Key('pdf_descargar'),
+              tooltip: 'Descargar',
+              icon: const Icon(Icons.download_rounded),
+              // Se guarda el que ya se bajó para verlo: no se vuelve a pedir al servidor.
+              onPressed: () => descargarDocumento(
+                context,
+                url: widget.pdfUrl,
+                nombre: nombreDeArchivo(widget.title, 'pdf'),
+                obtener: (_) => File(localPath!).readAsBytes(),
+              ),
+            ),
+        ],
       ),
       body: SafeArea(
         child: isLoadingPdf
             ? const Center(
                 child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primary),
+                  valueColor: AlwaysStoppedAnimation<Color>(AppTheme.navy),
                 ),
               )
             : localPath != null
@@ -140,7 +156,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
                             },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppTheme.primary,
-                              foregroundColor: Colors.black,
+                              foregroundColor: AppTheme.navy,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
@@ -153,7 +169,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
                             icon: const Icon(Icons.open_in_new, size: 18),
                             label: const Text('Abrir en el navegador'),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: Colors.black87,
+                              foregroundColor: AppTheme.navy,
                               side: BorderSide(color: Colors.grey.shade400),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),

@@ -306,7 +306,7 @@ class _PreRegisterPageState extends State<PreRegisterPage> {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(primary: Colors.black87),
+            colorScheme: const ColorScheme.light(primary: AppTheme.navy),
           ),
           child: child!,
         );
@@ -470,7 +470,7 @@ class _PreRegisterPageState extends State<PreRegisterPage> {
                     Navigator.of(context).pop();
                     Navigator.of(context).pop();
                   },
-                  child: const Text('ENTENDIDO', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+                  child: const Text('ENTENDIDO', style: TextStyle(color: AppTheme.navy, fontWeight: FontWeight.bold)),
                 ),
               ],
             ),
@@ -515,7 +515,7 @@ class _PreRegisterPageState extends State<PreRegisterPage> {
             key: const Key('exito_codigo_caja'),
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 12),
-            decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(color: AppTheme.navy, borderRadius: BorderRadius.circular(12)),
             child: Text(
               codigo,
               textAlign: TextAlign.center,
@@ -601,13 +601,13 @@ class _PreRegisterPageState extends State<PreRegisterPage> {
           children: [
             IconButton(
               onPressed: _prevStep,
-              icon: const Icon(Icons.arrow_back_ios_new, size: 20, color: Colors.black),
+              icon: const Icon(Icons.arrow_back_ios_new, size: 20, color: AppTheme.navy),
             ),
             const Expanded(
               child: Text(
                 'Registro de Pasajero',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy),
               ),
             ),
             const SizedBox(width: 48), // Balance for back button
@@ -638,9 +638,9 @@ class _PreRegisterPageState extends State<PreRegisterPage> {
                       height: 30,
                       width: 30,
                       decoration: BoxDecoration(
-                        color: isActive ? Colors.black : Colors.white.withValues(alpha: 0.3),
+                        color: isActive ? AppTheme.navy : Colors.white.withValues(alpha: 0.3),
                         shape: BoxShape.circle,
-                        border: Border.all(color: isActive ? Colors.black : Colors.black12, width: 2),
+                        border: Border.all(color: isActive ? AppTheme.navy : Colors.black12, width: 2),
                       ),
                       child: Center(
                         child: Text(
@@ -657,7 +657,7 @@ class _PreRegisterPageState extends State<PreRegisterPage> {
                       Expanded(
                         child: Container(
                           height: 3,
-                          color: stepNum < _currentStep ? Colors.black : Colors.black12,
+                          color: stepNum < _currentStep ? AppTheme.navy : Colors.black12,
                         ),
                       ),
                   ],
@@ -668,7 +668,7 @@ class _PreRegisterPageState extends State<PreRegisterPage> {
           if (!keyboardOpen) const SizedBox(height: 16),
           Text(
             _getStepSubtitle(),
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.black87),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppTheme.navy),
           ),
         ],
       ),
@@ -831,7 +831,7 @@ class _PreRegisterPageState extends State<PreRegisterPage> {
               decoration: InputDecoration(
                 labelText: 'Link Google Maps',
                 labelStyle: const TextStyle(color: Colors.black45),
-                prefixIcon: const Icon(Icons.location_on_outlined, color: Colors.black87, size: 22),
+                prefixIcon: const Icon(Icons.location_on_outlined, color: AppTheme.navy, size: 22),
                 suffixIcon: IconButton(
                   icon: const Icon(Icons.open_in_new, color: Colors.black54),
                   tooltip: 'Abrir Google Maps',
@@ -863,7 +863,7 @@ class _PreRegisterPageState extends State<PreRegisterPage> {
                 fillColor: Colors.grey[100],
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide.none),
                 enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide.none),
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide(color: AppTheme.primary, width: 2)),
+                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide(color: AppTheme.navy, width: 2)),
               ),
             ),
           ],
@@ -933,7 +933,7 @@ class _PreRegisterPageState extends State<PreRegisterPage> {
   Widget _buildSectionTitle(String title) {
     return Text(
       title,
-      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17, color: Colors.black),
+      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17, color: AppTheme.navy),
     );
   }
 
@@ -945,7 +945,7 @@ class _PreRegisterPageState extends State<PreRegisterPage> {
       decoration: InputDecoration(
         labelText: label,
         labelStyle: const TextStyle(color: Colors.black45),
-        prefixIcon: Icon(icon, color: Colors.black87, size: 22),
+        prefixIcon: Icon(icon, color: AppTheme.navy, size: 22),
         filled: true,
         fillColor: Colors.grey[100],
         border: OutlineInputBorder(
@@ -958,7 +958,7 @@ class _PreRegisterPageState extends State<PreRegisterPage> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(color: AppTheme.primary, width: 2),
+          borderSide: BorderSide(color: AppTheme.navy, width: 2),
         ),
       ),
     );
@@ -1048,7 +1048,7 @@ class _PreRegisterPageState extends State<PreRegisterPage> {
               child: ElevatedButton(
                 onPressed: (authProvider.isLoading || _comprobandoCosto) ? null : _nextStep,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black,
+                  backgroundColor: AppTheme.navy,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                   elevation: 0,
@@ -1106,7 +1106,7 @@ class _PrivacyTermsCheckboxState extends State<PrivacyTermsCheckbox> {
             child: Checkbox(
               value: _checked,
               onChanged: _toggle,
-              activeColor: Colors.black,
+              activeColor: AppTheme.navy,
             ),
           ),
           const SizedBox(width: 12),
@@ -1115,7 +1115,7 @@ class _PrivacyTermsCheckboxState extends State<PrivacyTermsCheckbox> {
               onTap: () => _toggle(!_checked),
               child: RichText(
                 text: TextSpan(
-                  style: const TextStyle(fontSize: 13, color: Colors.black87, height: 1.4),
+                  style: const TextStyle(fontSize: 13, color: AppTheme.navy, height: 1.4),
                   children: [
                     const TextSpan(
                       text: 'Autorizo el tratamiento de datos personales para finalidades acorde a la prestación del servicio, conforme al siguiente enlace: ',
@@ -1132,7 +1132,7 @@ class _PrivacyTermsCheckboxState extends State<PrivacyTermsCheckbox> {
                         child: const Text(
                           'Política de Privacidad',
                           style: TextStyle(
-                            color: Colors.blue,
+                            color: AppTheme.navy,
                             fontWeight: FontWeight.bold,
                             decoration: TextDecoration.underline,
                           ),

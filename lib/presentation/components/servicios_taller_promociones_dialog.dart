@@ -153,7 +153,7 @@ class _ServiciosTallerPromocionesDialogState
                         child: IconButton(
                           tooltip: 'Cerrar promociones',
                           onPressed: () => Navigator.of(context).pop(),
-                          icon: const Icon(Icons.close, color: Colors.black87),
+                          icon: const Icon(Icons.close, color: AppTheme.navy),
                         ),
                       ),
                     ),

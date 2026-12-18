@@ -46,7 +46,7 @@ class ConductorYapePage extends StatefulWidget {
 }
 
 class _ConductorYapePageState extends State<ConductorYapePage> with WidgetsBindingObserver {
-  static const Color _navy = Color(0xFF16233C);
+  static const Color _navy = AppTheme.navy;
 
   YapeInscripcionEstadoModel? _estado;
   bool _cargando = true;
@@ -271,13 +271,13 @@ class _ConductorYapePageState extends State<ConductorYapePage> with WidgetsBindi
                     IconButton(
                       key: const Key('yape_atras'),
                       onPressed: _salir,
-                      icon: const Icon(Icons.arrow_back_ios_new, size: 20, color: Colors.black),
+                      icon: const Icon(Icons.arrow_back_ios_new, size: 20, color: AppTheme.navy),
                     ),
                     const Expanded(
                       child: Text(
                         'Paga con Yape',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy),
                       ),
                     ),
                     const SizedBox(width: 48),
@@ -301,7 +301,7 @@ class _ConductorYapePageState extends State<ConductorYapePage> with WidgetsBindi
     if (_cargando) {
       return const Padding(
         padding: EdgeInsets.only(top: 80),
-        child: Center(child: CircularProgressIndicator(color: Colors.black)),
+        child: Center(child: CircularProgressIndicator(color: AppTheme.navy)),
       );
     }
 
@@ -381,7 +381,7 @@ class _ConductorYapePageState extends State<ConductorYapePage> with WidgetsBindi
                 Checkbox(
                   key: const Key('yape_acepta'),
                   value: _acepta,
-                  activeColor: Colors.black,
+                  activeColor: AppTheme.navy,
                   onChanged: (v) => setState(() => _acepta = v ?? false),
                 ),
                 Expanded(
@@ -389,7 +389,7 @@ class _ConductorYapePageState extends State<ConductorYapePage> with WidgetsBindi
                     padding: const EdgeInsets.only(top: 12),
                     child: Text.rich(
                       TextSpan(
-                        style: const TextStyle(fontSize: 13, height: 1.35, color: Colors.black87),
+                        style: const TextStyle(fontSize: 13, height: 1.35, color: AppTheme.navy),
                         children: [
                           const TextSpan(text: 'Autorizo a Arequipa Go a cobrar de mi Yape los pagos que yo confirme. '),
                           WidgetSpan(
@@ -552,7 +552,7 @@ class _ConductorYapePageState extends State<ConductorYapePage> with WidgetsBindi
         _tarjeta(
           hijos: [
             const SizedBox(height: 4),
-            const Center(child: CircularProgressIndicator(color: Colors.black)),
+            const Center(child: CircularProgressIndicator(color: AppTheme.navy)),
             const SizedBox(height: 16),
             const Text(
               'Estamos cobrando tu inscripción. Verás el movimiento en tu app de Yape. No cierres esta pantalla.',
@@ -575,7 +575,7 @@ class _ConductorYapePageState extends State<ConductorYapePage> with WidgetsBindi
         TextButton(
           key: const Key('yape_btn_salir'),
           onPressed: _salir,
-          child: const Text('Salir y seguir después', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+          child: const Text('Salir y seguir después', style: TextStyle(color: AppTheme.navy, fontWeight: FontWeight.bold)),
         ),
       ],
     );
@@ -652,7 +652,7 @@ class _ConductorYapePageState extends State<ConductorYapePage> with WidgetsBindi
       children: [
         const YapeLogo(tamano: 36),
         const SizedBox(width: 12),
-        Expanded(child: Text(titulo, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black))),
+        Expanded(child: Text(titulo, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy))),
       ],
     );
   }
@@ -672,7 +672,7 @@ class _ConductorYapePageState extends State<ConductorYapePage> with WidgetsBindi
       key: const Key('yape_monto'),
       width: double.infinity,
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: AppTheme.navy, borderRadius: BorderRadius.circular(16)),
       child: Row(
         children: [
           Expanded(
@@ -792,7 +792,7 @@ class _ConductorYapePageState extends State<ConductorYapePage> with WidgetsBindi
     return TextButton(
       key: const Key('yape_btn_despues'),
       onPressed: _salir,
-      child: const Text('Pagar después', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+      child: const Text('Pagar después', style: TextStyle(color: AppTheme.navy, fontWeight: FontWeight.bold)),
     );
   }
 

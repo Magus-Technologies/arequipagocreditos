@@ -8,6 +8,7 @@ import '../providers/evento_provider.dart';
 import 'evento_compra_page.dart';
 import 'evento_invitado_datos_page.dart';
 import 'evento_mis_tickets_page.dart';
+import '../../theme/app_theme.dart';
 
 /// Paso 1 de la compra: términos y política de privacidad del evento. Sin marcar la casilla no se avanza.
 /// Con el tope por persona ya alcanzado no deja comprar y manda a «Mis tickets».
@@ -143,7 +144,7 @@ class _EventoTerminosPageState extends State<EventoTerminosPage> {
       children: [
         Icon(icono, size: 16, color: Colors.black54),
         const SizedBox(width: 8),
-        Expanded(child: Text(texto, style: const TextStyle(fontSize: 13, color: Colors.black87))),
+        Expanded(child: Text(texto, style: const TextStyle(fontSize: 13, color: AppTheme.navy))),
       ],
     );
   }
@@ -159,7 +160,7 @@ class _EventoTerminosPageState extends State<EventoTerminosPage> {
           Text(
             texto ?? 'No hay información registrada.',
             key: key,
-            style: TextStyle(fontSize: 13, height: 1.5, color: texto == null ? Colors.grey : Colors.black87),
+            style: TextStyle(fontSize: 13, height: 1.5, color: texto == null ? Colors.grey : AppTheme.navy),
           ),
         ],
       ),

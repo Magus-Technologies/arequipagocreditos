@@ -54,6 +54,8 @@ class DocumentoFirmadoEntity {
   final bool firmado;
   final DateTime? firmadoAt;
   final String origen;
+  /// true = su financiamiento ya terminó: va en «Finalizados». Un servidor anterior no lo manda (queda en «Activos»).
+  final bool finalizado;
 
   DocumentoFirmadoEntity({
     required this.id,
@@ -76,6 +78,7 @@ class DocumentoFirmadoEntity {
     this.firmado = true,
     this.firmadoAt,
     required this.origen,
+    this.finalizado = false,
   });
 
   /// Adendas (TK-0355) y documentos adicionales (TK-0353) se firman POR SEPARADO del contrato: cada uno con su propio

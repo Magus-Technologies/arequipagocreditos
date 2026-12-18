@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../domain/entities/comercio_entity.dart';
+import '../../theme/app_theme.dart';
 
 const Color _comercioAccent = Color(0xFFC2410C);
 
@@ -58,7 +59,7 @@ class ComercioCard extends StatelessWidget {
                           Expanded(
                             child: Text(
                               comercio.nombreParaMostrar,
-                              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF1F2937), height: 1.2),
+                              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.navy, height: 1.2),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -74,7 +75,7 @@ class ComercioCard extends StatelessWidget {
                                 Text(
                                   '${comercio.promedioCalificacion.toStringAsFixed(1)} (${comercio.totalCalificaciones})',
                                   key: const Key('comercio-card-calificacion'),
-                                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF1F2937)),
+                                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppTheme.navy),
                                 ),
                               ],
                             ),

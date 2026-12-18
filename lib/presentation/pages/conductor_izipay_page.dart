@@ -154,13 +154,13 @@ class _ConductorIzipayPageState extends State<ConductorIzipayPage> {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.arrow_back_ios_new, size: 20, color: Colors.black),
+                    icon: const Icon(Icons.arrow_back_ios_new, size: 20, color: AppTheme.navy),
                   ),
                   const Expanded(
                     child: Text(
                       'Pago con IziPay',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy),
                     ),
                   ),
                   const SizedBox(width: 48),
@@ -176,14 +176,14 @@ class _ConductorIzipayPageState extends State<ConductorIzipayPage> {
                 fontSize: 11,
                 fontStyle: FontStyle.italic,
                 fontWeight: FontWeight.w500,
-                color: Colors.black87,
+                color: AppTheme.navy,
               ),
             ),
             const SizedBox(height: 8),
             Expanded(
               child: RefreshIndicator(
                 onRefresh: _load,
-                color: Colors.black,
+                color: AppTheme.navy,
                 backgroundColor: Colors.white,
                 child: SingleChildScrollView(
                   physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
@@ -202,7 +202,7 @@ class _ConductorIzipayPageState extends State<ConductorIzipayPage> {
     if (_loading) {
       return const Padding(
         padding: EdgeInsets.only(top: 80),
-        child: Center(child: CircularProgressIndicator(color: Colors.black)),
+        child: Center(child: CircularProgressIndicator(color: AppTheme.navy)),
       );
     }
     if (_error != null) {
@@ -214,13 +214,13 @@ class _ConductorIzipayPageState extends State<ConductorIzipayPage> {
             Text(
               _error!,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 14, color: Colors.black87),
+              style: const TextStyle(fontSize: 14, color: AppTheme.navy),
             ),
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: _load,
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.black,
+                backgroundColor: AppTheme.navy,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
@@ -386,7 +386,7 @@ class _ConductorIzipayPageState extends State<ConductorIzipayPage> {
                   decoration: InputDecoration(
                     labelText: 'Número de operación (Opcional)',
                     labelStyle: const TextStyle(color: Colors.black45),
-                    prefixIcon: const Icon(Icons.tag, color: Colors.black87, size: 22),
+                    prefixIcon: const Icon(Icons.tag, color: AppTheme.navy, size: 22),
                     filled: true,
                     fillColor: Colors.grey[100],
                     border: OutlineInputBorder(
@@ -399,7 +399,7 @@ class _ConductorIzipayPageState extends State<ConductorIzipayPage> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide(color: AppTheme.primary, width: 2),
+                      borderSide: BorderSide(color: AppTheme.navy, width: 2),
                     ),
                   ),
                 ),
@@ -410,7 +410,7 @@ class _ConductorIzipayPageState extends State<ConductorIzipayPage> {
                   child: ElevatedButton(
                     onPressed: (_captura == null || _enviando) ? null : _enviarCaptura,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.black,
+                      backgroundColor: AppTheme.navy,
                       foregroundColor: Colors.white,
                       disabledBackgroundColor: Colors.grey.shade300,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

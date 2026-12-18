@@ -5,6 +5,7 @@ import 'package:arequipagocreditos/presentation/components/edit_vehiculo_modal.d
 import 'package:arequipagocreditos/presentation/components/info_item.dart';
 import 'package:arequipagocreditos/presentation/components/perfil_seccion_card.dart';
 import 'package:arequipagocreditos/presentation/providers/auth_provider.dart';
+import '../../theme/app_theme.dart';
 
 class VehiculoInfoCard extends StatelessWidget {
   final ConductorModel? conductor;
@@ -110,7 +111,7 @@ class VehiculoInfoCard extends StatelessWidget {
         icon: const Icon(Icons.edit_outlined, size: 17),
         label: const Text('Editar'),
         style: TextButton.styleFrom(
-          foregroundColor: Colors.black87,
+          foregroundColor: AppTheme.navy,
           visualDensity: VisualDensity.compact,
           padding: const EdgeInsets.symmetric(horizontal: 8),
         ),

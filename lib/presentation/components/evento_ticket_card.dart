@@ -100,7 +100,7 @@ class EventoTicketCard extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFFFE867), AppTheme.primary],
+          colors: [AppTheme.primaryClaro, AppTheme.primary],
         ),
       ),
       child: Column(
@@ -121,7 +121,7 @@ class EventoTicketCard extends StatelessWidget {
                           fit: BoxFit.scaleDown,
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-                            decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(20)),
+                            decoration: BoxDecoration(color: AppTheme.navy, borderRadius: BorderRadius.circular(20)),
                             child: const Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -149,7 +149,7 @@ class EventoTicketCard extends StatelessWidget {
                   key: const Key('evento_ticket_nombre'),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, height: 1.15, color: Colors.black),
+                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, height: 1.15, color: AppTheme.navy),
                 ),
                 if (fecha.isNotEmpty) ...[
                   const SizedBox(height: 6),
@@ -172,10 +172,10 @@ class EventoTicketCard extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icono, size: 15, color: Colors.black87),
+        Icon(icono, size: 15, color: AppTheme.navy),
         const SizedBox(width: 6),
         Expanded(
-          child: Text(texto, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, height: 1.2, color: Colors.black87)),
+          child: Text(texto, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, height: 1.2, color: AppTheme.navy)),
         ),
       ],
     );
@@ -189,7 +189,7 @@ class EventoTicketCard extends StatelessWidget {
         Text(
           valor,
           key: key,
-          style: TextStyle(fontSize: grande ? 19 : 14, fontWeight: FontWeight.w900, color: Colors.black),
+          style: TextStyle(fontSize: grande ? 19 : 14, fontWeight: FontWeight.w900, color: AppTheme.navy),
         ),
       ],
     );
@@ -246,7 +246,7 @@ class EventoTicketCard extends StatelessWidget {
                 compra.codigo,
                 key: const Key('evento_codigo'),
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, letterSpacing: 1.5, color: Colors.black),
+                style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, letterSpacing: 1.5, color: AppTheme.navy),
               ),
             ),
             IconButton(

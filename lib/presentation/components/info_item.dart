@@ -27,7 +27,7 @@ class InfoItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final base = color ?? AppTheme.primary;
     // Sobre el amarillo de la marca el ícono va oscuro; con otro color (verde, naranja…) va del mismo color.
-    final colorIcono = color == null ? Colors.black87 : color!;
+    final colorIcono = color == null ? AppTheme.navy : color!;
     // Un dato vacío (no solo nulo) también es «No disponible»: antes quedaba una línea en blanco.
     final texto = value.trim().isEmpty ? sinDato : value;
     final vacio = texto == sinDato;
@@ -61,7 +61,7 @@ class InfoItem extends StatelessWidget {
                   height: 1.25,
                   fontWeight: vacio ? FontWeight.w400 : FontWeight.w600,
                   fontStyle: vacio ? FontStyle.italic : FontStyle.normal,
-                  color: vacio ? Colors.grey.shade500 : Colors.black87,
+                  color: vacio ? Colors.grey.shade500 : AppTheme.navy,
                 ),
               ),
             ],

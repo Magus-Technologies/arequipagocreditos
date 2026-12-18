@@ -213,7 +213,7 @@ class _IngresarPinPageState extends State<IngresarPinPage> {
               const SizedBox(height: 18),
               const Text(
                 'Ingresa tu PIN',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.black87),
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.navy),
               ),
               if (dni != null) ...[
                 const SizedBox(height: 4),
@@ -241,8 +241,8 @@ class _IngresarPinPageState extends State<IngresarPinPage> {
               if (_biometricAvailable)
                 TextButton.icon(
                   onPressed: _checking ? null : _unlockWithBiometrics,
-                  icon: const Icon(Icons.fingerprint, size: 20, color: Colors.black87),
-                  label: const Text('Usar huella / Face ID', style: TextStyle(color: Colors.black87)),
+                  icon: const Icon(Icons.fingerprint, size: 20, color: AppTheme.navy),
+                  label: const Text('Usar huella / Face ID', style: TextStyle(color: AppTheme.navy)),
                 ),
               TextButton(
                 onPressed: _checking ? null : _goToLogin,

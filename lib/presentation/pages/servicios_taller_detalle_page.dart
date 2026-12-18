@@ -102,7 +102,7 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
               const SizedBox(height: 20),
               const Text(
                 'Calificar taller',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy),
               ),
               const SizedBox(height: 6),
               Text(
@@ -134,7 +134,7 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
                     : ['', 'Muy malo', 'Malo', 'Regular', 'Bueno', 'Excelente'][selectedRating],
                 style: TextStyle(
                   fontSize: 13,
-                  color: selectedRating == 0 ? Colors.grey.shade500 : AppTheme.primary,
+                  color: selectedRating == 0 ? Colors.grey.shade500 : AppTheme.navy,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -147,7 +147,7 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: AppTheme.primary, width: 2),
+                    borderSide: BorderSide(color: AppTheme.navy, width: 2),
                   ),
                 ),
                 maxLines: 3,
@@ -192,7 +192,7 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
                         },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppTheme.primary,
-                    foregroundColor: Colors.black87,
+                    foregroundColor: AppTheme.navy,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     disabledBackgroundColor: Colors.grey.shade300,
@@ -269,7 +269,7 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
                                 ),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: AppTheme.primary,
-                                  foregroundColor: Colors.black87,
+                                  foregroundColor: AppTheme.navy,
                                 ),
                                 child: const Text('Reintentar'),
                               ),
@@ -398,7 +398,7 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: IconButton(
-                  icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black87, size: 20),
+                  icon: const Icon(Icons.arrow_back_ios_new, color: AppTheme.navy, size: 20),
                   onPressed: () => Navigator.pop(context),
                 ),
               ),
@@ -417,7 +417,7 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
                           children: [
                             Text(
                               taller.nombreComercial,
-                              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.black87),
+                              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: AppTheme.navy),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -479,7 +479,7 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
                     color: Colors.white.withAlpha((0.3 * 255).toInt()),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(Icons.build, color: Colors.black87, size: 24),
+                  child: const Icon(Icons.build, color: AppTheme.navy, size: 24),
                 ),
                 const SizedBox(width: 16),
                 const Expanded(
@@ -488,7 +488,7 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
                     children: [
                       Text(
                         'Servicios disponibles',
-                        style: TextStyle(color: Colors.black87, fontSize: 14, fontWeight: FontWeight.w600),
+                        style: TextStyle(color: AppTheme.navy, fontSize: 14, fontWeight: FontWeight.w600),
                       ),
                       SizedBox(height: 4),
                       Text(
@@ -594,7 +594,7 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
                     const SizedBox(height: 8),
                     Text(
                       taller.descripcion!,
-                      style: const TextStyle(fontSize: 14, height: 1.5, color: Colors.black87),
+                      style: const TextStyle(fontSize: 14, height: 1.5, color: AppTheme.navy),
                     ),
                   ],
                   if (taller.direccion?.isNotEmpty == true ||
@@ -635,19 +635,19 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: Colors.blue.shade50,
+                        color: AppTheme.navy.withValues(alpha: 0.05),
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: Colors.blue.shade200),
+                        border: Border.all(color: AppTheme.navy.withValues(alpha: 0.18)),
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(Icons.info_outline, size: 18, color: Colors.blue.shade700),
+                          Icon(Icons.info_outline, size: 18, color: AppTheme.navy),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
                               taller.notaImportante!,
-                              style: TextStyle(fontSize: 13, color: Colors.blue.shade800),
+                              style: TextStyle(fontSize: 13, color: AppTheme.navy),
                             ),
                           ),
                         ],
@@ -712,7 +712,7 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
           const SizedBox(width: 6),
           Text(
             total > 0 ? '${promedio.toStringAsFixed(1)} ($total)' : 'Sin calificaciones',
-            style: const TextStyle(color: Colors.black87, fontSize: 12, fontWeight: FontWeight.w500),
+            style: const TextStyle(color: AppTheme.navy, fontSize: 12, fontWeight: FontWeight.w500),
           ),
           const Spacer(),
           GestureDetector(
@@ -737,7 +737,7 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
                   SizedBox(width: 4),
                   Text(
                     'Calificar',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.black87),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppTheme.navy),
                   ),
                 ],
               ),
@@ -762,11 +762,11 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
           children: [
             Row(
               children: [
-                const Icon(Icons.access_time_rounded, color: Colors.black87, size: 18),
+                const Icon(Icons.access_time_rounded, color: AppTheme.navy, size: 18),
                 const SizedBox(width: 8),
                 const Text(
                   'Horario de atención',
-                  style: TextStyle(color: Colors.black87, fontSize: 13, fontWeight: FontWeight.w600),
+                  style: TextStyle(color: AppTheme.navy, fontSize: 13, fontWeight: FontWeight.w600),
                 ),
                 const Spacer(),
                 Icon(
@@ -791,7 +791,7 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
                         width: 80,
                         child: Text(
                           label,
-                          style: const TextStyle(color: Colors.black87, fontSize: 12, fontWeight: FontWeight.w500),
+                          style: const TextStyle(color: AppTheme.navy, fontSize: 12, fontWeight: FontWeight.w500),
                         ),
                       ),
                       if (cerrado)
@@ -802,7 +802,7 @@ class _ServiciosTallerDetallePageState extends State<ServiciosTallerDetallePage>
                       else ...[
                         Text(
                           '${diaData['apertura'] ?? ''} – ${diaData['cierre'] ?? ''}',
-                          style: const TextStyle(color: Colors.black87, fontSize: 12),
+                          style: const TextStyle(color: AppTheme.navy, fontSize: 12),
                         ),
                       ],
                     ],

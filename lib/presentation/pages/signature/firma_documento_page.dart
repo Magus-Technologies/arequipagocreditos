@@ -114,13 +114,13 @@ class _FirmaDocumentoPageState extends State<FirmaDocumentoPage> {
           title: Text(
             widget.title,
             style: const TextStyle(
-              color: Colors.black,
+              color: AppTheme.navy,
               fontWeight: FontWeight.bold,
               fontSize: 18,
             ),
           ),
           backgroundColor: AppTheme.primary,
-          foregroundColor: Colors.black,
+          foregroundColor: AppTheme.navy,
           elevation: 0,
           centerTitle: true,
           automaticallyImplyLeading: widget.canPop,
@@ -154,15 +154,15 @@ class _FirmaDocumentoPageState extends State<FirmaDocumentoPage> {
                         child: Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: Colors.blue.withAlpha((0.05 * 255).toInt()),
+                            color: AppTheme.navy.withAlpha((0.05 * 255).toInt()),
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                              color: Colors.blue.withAlpha((0.1 * 255).toInt()),
+                              color: AppTheme.navy.withAlpha((0.1 * 255).toInt()),
                             ),
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.info_outline, color: Colors.blue, size: 20),
+                              const Icon(Icons.info_outline, color: AppTheme.navy, size: 20),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Text(
@@ -172,7 +172,7 @@ class _FirmaDocumentoPageState extends State<FirmaDocumentoPage> {
                                           : 'Por favor, revise detenidamente el documento antes de proceder con la firma.'),
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.blue.shade800,
+                                    color: AppTheme.navy,
                                     height: 1.4,
                                   ),
                                 ),
@@ -185,7 +185,7 @@ class _FirmaDocumentoPageState extends State<FirmaDocumentoPage> {
                         child: isLoadingPdf
                             ? const Center(
                                 child: CircularProgressIndicator(
-                                  valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primary),
+                                  valueColor: AlwaysStoppedAnimation<Color>(AppTheme.navy),
                                 ),
                               )
                             : localPath != null
@@ -225,7 +225,7 @@ class _FirmaDocumentoPageState extends State<FirmaDocumentoPage> {
                                             },
                                             style: ElevatedButton.styleFrom(
                                               backgroundColor: AppTheme.primary,
-                                              foregroundColor: Colors.black,
+                                              foregroundColor: AppTheme.navy,
                                               shape: RoundedRectangleBorder(
                                                 borderRadius: BorderRadius.circular(12),
                                               ),
@@ -257,7 +257,7 @@ class _FirmaDocumentoPageState extends State<FirmaDocumentoPage> {
                                 ? _goToSign
                                 : null,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.black,
+                              backgroundColor: AppTheme.navy,
                               foregroundColor: Colors.white,
                               disabledBackgroundColor: Colors.grey.shade300,
                               shape: RoundedRectangleBorder(

@@ -40,7 +40,7 @@ class BeneficiosSearchBar extends StatelessWidget {
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: AppTheme.primary),
+            borderSide: BorderSide(color: AppTheme.navy),
           ),
           filled: true,
           fillColor: Colors.grey.shade50,

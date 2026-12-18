@@ -129,7 +129,7 @@ class _ComercioDetallePageState extends State<ComercioDetallePage> {
       appBar: AppBar(
         title: Text(titulo, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
         backgroundColor: AppTheme.primary,
-        foregroundColor: Colors.black,
+        foregroundColor: AppTheme.navy,
         elevation: 0,
       ),
       body: Column(
@@ -202,7 +202,7 @@ class _ComercioDetallePageState extends State<ComercioDetallePage> {
               children: [
                 Text(
                   titulo,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.black87),
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.navy),
                 ),
                 if (comercio.categoriaNombre != null)
                   Padding(
@@ -263,7 +263,7 @@ class _ComercioDetallePageState extends State<ComercioDetallePage> {
               key: const Key('comercio-detalle-calificacion'),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Colors.black87),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppTheme.navy),
             ),
           ),
           const SizedBox(width: 8),
@@ -283,7 +283,7 @@ class _ComercioDetallePageState extends State<ComercioDetallePage> {
                 children: [
                   Icon(Icons.star_outline_rounded, size: 15, color: Color(0xFFF9A825)),
                   SizedBox(width: 4),
-                  Text('Calificar', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.black87)),
+                  Text('Calificar', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppTheme.navy)),
                 ],
               ),
             ),
@@ -316,7 +316,7 @@ class _ComercioDetallePageState extends State<ComercioDetallePage> {
           ),
           child: Row(
             children: [
-              Icon(icono, size: 14, color: Colors.black87),
+              Icon(icono, size: 14, color: AppTheme.navy),
               const SizedBox(width: 4),
               Text(texto, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
             ],

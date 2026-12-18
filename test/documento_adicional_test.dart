@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:arequipagocreditos/core/utils/adenda_pendiente_gate.dart';
@@ -302,6 +303,87 @@ void main() {
 
       expect(find.text('Ver Firma'), findsOneWidget);
       expect(find.text('Firmar'), findsNothing);
+    });
+  });
+
+  group('«Activos» y «Finalizados» (13-dic)', () {
+    Map<String, dynamic> terminado() => {..._adicional(firmado: true, nombre: 'De un crédito pagado'), 'finalizado': true};
+
+    Future<void> abrirPantalla(WidgetTester tester, Map<String, dynamic> json, {Widget pantalla = const DocumentosFirmadosPage()}) async {
+      tester.view.physicalSize = const Size(900, 2200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      final provider = FinanciamientoServicioProvider(
+        getBeneficiosServiciosUseCase: _SinUsar(),
+        createFinanciamientoUseCase: _SinUsar2(),
+        getDocumentosFirmadosUseCase: _Documentos(ListadoDocumentosModel.fromJson(json)),
+        beneficiosRepository: _SinUsar3(),
+      );
+      await provider.loadDocumentosFirmados(1);
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider<FinanciamientoServicioProvider>.value(value: provider),
+            Provider<AuthProvider>.value(value: _Auth()),
+          ],
+          child: MaterialApp(home: pantalla),
+        ),
+      );
+      await tester.pump();
+    }
+
+    testWidgets('cada documento sale en su pestaña, con la cuenta de cada una', (tester) async {
+      await abrirPantalla(tester, _listado(adicionales: [_adicional(nombre: 'Del crédito vigente'), terminado()]));
+
+      expect(find.text('Activos (1)'), findsOneWidget);
+      expect(find.text('Finalizados (1)'), findsOneWidget);
+      expect(find.text('Del crédito vigente'), findsOneWidget);
+      expect(find.text('De un crédito pagado'), findsNothing);
+
+      await tester.tap(find.byKey(const Key('docs_tab_finalizados')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('De un crédito pagado'), findsOneWidget);
+      expect(find.text('Del crédito vigente'), findsNothing);
+    });
+
+    testWidgets('con un servidor anterior (sin el dato) todo queda en «Activos» y la otra pestaña lo dice', (tester) async {
+      await abrirPantalla(tester, _listado(adicionales: [_adicional()]));
+
+      expect(find.text('Activos (1)'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('docs_tab_finalizados')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('No tienes documentos finalizados'), findsOneWidget);
+    });
+
+    testWidgets('«Descargar PDF» guarda el archivo en el celular (antes solo abría el visor)', (tester) async {
+      final guardados = <String>[];
+      final pedidos = <String>[];
+      await abrirPantalla(
+        tester,
+        _listado(adicionales: [_adicional(firmado: true, nombre: 'Autorización de descuento')]),
+        pantalla: DocumentosFirmadosPage(
+          obtener: (url) async {
+            pedidos.add(url);
+            return Uint8List.fromList([1, 2, 3]);
+          },
+          guardar: (nombre, bytes) async {
+            guardados.add('$nombre:${bytes.length}');
+            return '/descargas/$nombre';
+          },
+        ),
+      );
+
+      await tester.tap(find.text('Autorización de descuento'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Descargar PDF'));
+      await tester.pumpAndSettle();
+
+      expect(pedidos, ['https://credigo.test/documento-adicional/abc']);
+      expect(guardados, ['autorizacion-de-descuento.pdf:3']);
+      expect(find.text('Documento guardado en tu celular.'), findsOneWidget);
     });
   });
 }

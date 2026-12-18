@@ -8,6 +8,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../constants/api_constants.dart';
+import '../../theme/app_theme.dart';
 
 /// Aviso de actualización del APP.
 ///
@@ -145,10 +146,10 @@ class ActualizacionAppGate {
                 width: 56,
                 height: 56,
                 decoration: BoxDecoration(
-                  color: Colors.blue.shade50,
+                  color: AppTheme.navy.withValues(alpha: 0.05),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.system_update, size: 28, color: Colors.blue.shade700),
+                child: Icon(Icons.system_update, size: 28, color: AppTheme.navy),
               ),
               const SizedBox(height: 16),
               Text(
@@ -176,7 +177,7 @@ class ActualizacionAppGate {
                 child: ElevatedButton(
                   onPressed: () => _abrirTienda(dialogContext, urlTienda, obligatoria),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black87,
+                    backgroundColor: AppTheme.navy,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),

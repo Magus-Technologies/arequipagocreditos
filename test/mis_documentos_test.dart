@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:arequipagocreditos/data/datasources/documentos_pendientes_remote_datasource.dart';
 import 'package:arequipagocreditos/domain/entities/conductor_entity.dart';
 import 'package:arequipagocreditos/presentation/components/mis_documentos_card.dart';
@@ -259,6 +260,101 @@ void main() {
 
       expect(find.byKey(const Key('mis_documentos_error')), findsNothing);
       expect(find.byKey(const Key('doc_subir_soat')), findsOneWidget);
+    });
+  });
+
+  group('ver, descargar y check verde (13-dic)', () {
+    testWidgets('al pedir recargar vuelve a consultar: aparece el check de lo que el asesor acaba de cargar', (tester) async {
+      var cargado = false;
+      final cliente = MockClient((_) async => _json(200, {'success': true, 'data': [_doc('recibo_servicios', 'Recibo', guardado: cargado)]}));
+      final recargar = ValueNotifier<int>(0);
+      addTearDown(recargar.dispose);
+
+      await tester.pumpWidget(MaterialApp(
+        home: ChangeNotifierProvider<AuthProvider>.value(
+          value: _AuthFalso(),
+          child: Scaffold(
+            body: MisDocumentosCard(servicio: DocumentosPendientesRemoteDataSource(client: cliente), recargar: recargar),
+          ),
+        ),
+      ));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(find.byKey(const Key('doc_check_recibo_servicios')), findsNothing);
+
+      cargado = true;
+      recargar.value++;
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+
+      expect(find.byKey(const Key('doc_check_recibo_servicios')), findsOneWidget);
+    });
+
+    Map<String, dynamic> conArchivo(String codigo, String etiqueta, {String extension = 'pdf', bool enAlerta = false}) =>
+        {..._doc(codigo, etiqueta, guardado: true, fecha: '2026-03-02', enAlerta: enAlerta), 'archivo': {'documento_id': 41, 'extension': extension}};
+
+    testWidgets('un documento aprobado lleva check verde, ojo y descarga; uno que falta, solo «Subir»', (tester) async {
+      final cliente = MockClient((_) async => _json(200, {
+            'success': true,
+            'data': [conArchivo('recibo_servicios', 'Recibo de Servicios'), _doc('soat', 'SOAT'), conArchivo('licencia', 'Licencia', enAlerta: true)],
+          }));
+
+      await _pintar(tester, auth: _AuthFalso(), cliente: cliente);
+
+      expect(find.byKey(const Key('doc_check_recibo_servicios')), findsOneWidget);
+      expect(find.byKey(const Key('doc_ver_recibo_servicios')), findsOneWidget);
+      expect(find.byKey(const Key('doc_descargar_recibo_servicios')), findsOneWidget);
+      expect(find.byKey(const Key('doc_check_soat')), findsNothing);
+      expect(find.byKey(const Key('doc_ver_soat')), findsNothing);
+      // Guardado pero vencido según su aviso: se puede ver, sin check.
+      expect(find.byKey(const Key('doc_check_licencia')), findsNothing);
+      expect(find.byKey(const Key('doc_ver_licencia')), findsOneWidget);
+    });
+
+    testWidgets('un Word cargado por el asesor se descarga, pero no ofrece «Ver»', (tester) async {
+      final cliente = MockClient((_) async => _json(200, {'success': true, 'data': [conArchivo('otro_doc_1', 'Otro documento 1', extension: 'docx')]}));
+
+      await _pintar(tester, auth: _AuthFalso(), cliente: cliente);
+
+      expect(find.byKey(const Key('doc_descargar_otro_doc_1')), findsOneWidget);
+      expect(find.byKey(const Key('doc_ver_otro_doc_1')), findsNothing);
+    });
+
+    testWidgets('«Descargar» pide el archivo con la cuenta y lo guarda con el nombre del documento', (tester) async {
+      final pedidos = <Uri>[];
+      final guardados = <String>[];
+      final cliente = MockClient((_) async => _json(200, {'success': true, 'data': [conArchivo('recibo_servicios', 'Recibo de Servicios (Luz/Agua)', extension: 'jpg')]}));
+      tester.view.physicalSize = const Size(780, 2400);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(MaterialApp(
+        home: ChangeNotifierProvider<AuthProvider>.value(
+          value: _AuthFalso(),
+          child: Scaffold(
+            body: MisDocumentosCard(
+              servicio: DocumentosPendientesRemoteDataSource(client: cliente),
+              obtener: (url) async {
+                pedidos.add(Uri.parse(url));
+                return Uint8List.fromList([9]);
+              },
+              guardar: (nombre, bytes) async {
+                guardados.add(nombre);
+                return nombre;
+              },
+            ),
+          ),
+        ),
+      ));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+
+      await tester.tap(find.byKey(const Key('doc_descargar_recibo_servicios')));
+      await tester.pumpAndSettle();
+
+      expect(pedidos.single.path, endsWith('/app/mis-documentos/41/archivo'));
+      expect(pedidos.single.queryParameters, {'idConductor': '802', 'nro_documento': '77425200'});
+      expect(guardados, ['recibo-de-servicios-luz-agua.jpg']);
     });
   });
 

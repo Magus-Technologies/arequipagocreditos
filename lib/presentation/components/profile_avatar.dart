@@ -123,7 +123,7 @@ class ProfileAvatar extends StatelessWidget {
               width: 28,
               height: 28,
               decoration: BoxDecoration(
-                color: Colors.blue,
+                color: AppTheme.navy,
                 shape: BoxShape.circle,
                 border: Border.all(color: Colors.white, width: 2),
                 boxShadow: [

@@ -72,7 +72,7 @@ class _CrearPinPageState extends State<CrearPinPage> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black87, size: 20),
+          icon: const Icon(Icons.arrow_back_ios_new, color: AppTheme.navy, size: 20),
           onPressed: () => Navigator.pop(context, null),
         ),
       ),
@@ -95,7 +95,7 @@ class _CrearPinPageState extends State<CrearPinPage> {
               const SizedBox(height: 18),
               Text(
                 _confirming ? 'Confirma tu PIN' : 'Crea tu PIN',
-                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.black87),
+                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.navy),
               ),
               const SizedBox(height: 8),
               Text(

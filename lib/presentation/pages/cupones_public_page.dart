@@ -84,7 +84,7 @@ class _CuponesPublicPageState extends State<CuponesPublicPage> {
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    color: AppTheme.navy,
                   ),
                 ),
               ),
@@ -113,7 +113,7 @@ class _CuponesPublicPageState extends State<CuponesPublicPage> {
                   ),
                   child: const Icon(
                     Icons.local_offer,
-                    color: Colors.black87,
+                    color: AppTheme.navy,
                     size: 24,
                   ),
                 ),
@@ -125,7 +125,7 @@ class _CuponesPublicPageState extends State<CuponesPublicPage> {
                       const Text(
                         'Cupones',
                         style: TextStyle(
-                          color: Colors.black87,
+                          color: AppTheme.navy,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
@@ -134,7 +134,7 @@ class _CuponesPublicPageState extends State<CuponesPublicPage> {
                       Text(
                         '$disponibles disponibles',
                         style: const TextStyle(
-                          color: Colors.black,
+                          color: AppTheme.navy,
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),

@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import '../../providers/auth_provider.dart';
 import '../../providers/signature_provider.dart';
 import 'signature_canvas_page.dart';
+import '../../../theme/app_theme.dart';
 
 class FirmaAfiliacionPage extends StatefulWidget {
   const FirmaAfiliacionPage({super.key});
@@ -66,7 +67,7 @@ class _FirmaAfiliacionPageState extends State<FirmaAfiliacionPage> {
       appBar: AppBar(
         title: const Text('Contrato de Afiliación'),
         backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+        foregroundColor: AppTheme.navy,
         elevation: 0,
         automaticallyImplyLeading: false, // No volver atrás, es obligatorio
       ),
@@ -98,7 +99,7 @@ class _FirmaAfiliacionPageState extends State<FirmaAfiliacionPage> {
                   child: ElevatedButton(
                     onPressed: localPath == null || sigProvider.isLoading ? null : _goToSign,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.black87,
+                      backgroundColor: AppTheme.navy,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),

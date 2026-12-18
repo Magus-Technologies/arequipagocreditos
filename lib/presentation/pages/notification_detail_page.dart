@@ -17,7 +17,7 @@ class NotificationDetailPage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Detalle'),
         backgroundColor: AppTheme.primary,
-        foregroundColor: Colors.black,
+        foregroundColor: AppTheme.navy,
         elevation: 0,
       ),
       body: SingleChildScrollView(
@@ -31,7 +31,7 @@ class NotificationDetailPage extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Colors.black87,
+                color: AppTheme.navy,
               ),
             ),
             const SizedBox(height: 8),
@@ -59,7 +59,7 @@ class NotificationDetailPage extends StatelessWidget {
               data.message,
               style: const TextStyle(
                 fontSize: 15,
-                color: Colors.black87,
+                color: AppTheme.navy,
                 height: 1.6,
               ),
             ),
@@ -119,7 +119,7 @@ class _ActionTile extends StatelessWidget {
         ),
       ),
       child: ListTile(
-        leading: Icon(icon, color: AppTheme.primary),
+        leading: Icon(icon, color: AppTheme.navy),
         title: Text(
           label,
           style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),

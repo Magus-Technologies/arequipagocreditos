@@ -1,5 +1,6 @@
 import 'package:arequipagocreditos/data/models/puntuacion_model.dart';
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 
 class ProximoNivelCard extends StatefulWidget {
   final PuntuacionModel puntuacion;
@@ -31,7 +32,7 @@ class _ProximoNivelCardState extends State<ProximoNivelCard> {
         children: [
           Row(
             children: [
-              Icon(Icons.trending_up, color: Colors.blue, size: 20),
+              Icon(Icons.trending_up, color: AppTheme.navy, size: 20),
               const SizedBox(width: 8),
               Text(
                 'Siguiente nivel',
@@ -52,7 +53,7 @@ class _ProximoNivelCardState extends State<ProximoNivelCard> {
           LinearProgressIndicator(
             value: (widget.puntuacion.puntajeActual / widget.puntuacion.siguienteNivel),
             backgroundColor: Colors.grey.shade200,
-            valueColor: AlwaysStoppedAnimation<Color>(Colors.blue),
+            valueColor: AlwaysStoppedAnimation<Color>(AppTheme.navy),
           ),
         ],
       ),

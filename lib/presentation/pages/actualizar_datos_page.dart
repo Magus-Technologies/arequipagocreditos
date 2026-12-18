@@ -82,7 +82,7 @@ class _ActualizarDatosPageState extends State<ActualizarDatosPage> {
       appBar: AppBar(
         title: const Text('Actualizar mis datos'),
         backgroundColor: AppTheme.primary,
-        foregroundColor: Colors.black87,
+        foregroundColor: AppTheme.navy,
       ),
       body: pendientes.isEmpty
           ? Center(
@@ -270,7 +270,7 @@ class _ActualizarDatosPageState extends State<ActualizarDatosPage> {
               label: Text(cargando ? 'Enviando…' : texto),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppTheme.primary,
-                foregroundColor: Colors.black87,
+                foregroundColor: AppTheme.navy,
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
@@ -281,7 +281,7 @@ class _ActualizarDatosPageState extends State<ActualizarDatosPage> {
               icon: contenido,
               label: Text(texto),
               style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.black87,
+                foregroundColor: AppTheme.navy,
                 side: const BorderSide(color: AppTheme.primary, width: 1.5),
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),

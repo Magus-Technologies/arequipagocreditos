@@ -17,6 +17,12 @@ class UsoCuponEntity {
   final int? usosRestantes;
   final int horasVigencia;
 
+  /// TK-0495: cómo llegar al local y cómo escribirle. Los enlaces vienen armados del servidor; sin dato, null y no se muestra el ícono.
+  final String? direccion;
+  final String? ubicacionUrl;
+  final String? whatsapp;
+  final String? whatsappUrl;
+
   const UsoCuponEntity({
     required this.cuponId,
     required this.numero,
@@ -31,9 +37,17 @@ class UsoCuponEntity {
     required this.venceAt,
     this.usosRestantes,
     this.horasVigencia = 24,
+    this.direccion,
+    this.ubicacionUrl,
+    this.whatsapp,
+    this.whatsappUrl,
   });
 
   bool get tieneCodigo => codigo.isNotEmpty;
+
+  bool get tieneUbicacion => ubicacionUrl != null && ubicacionUrl!.isNotEmpty;
+
+  bool get tieneWhatsapp => whatsappUrl != null && whatsappUrl!.isNotEmpty;
 
   /// El código sigue vigente (no pasaron las 24 h).
   bool get vigente => venceAt.isAfter(DateTime.now());

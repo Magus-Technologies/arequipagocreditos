@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 
 /// Piezas compartidas del pago con Yape (selector del registro, pantalla de pago y estado de la solicitud).
 
@@ -149,7 +150,7 @@ Future<void> mostrarAutorizacionYape(BuildContext context) {
               child: ElevatedButton(
                 onPressed: () => Navigator.of(sheetContext).pop(),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16233C),
+                  backgroundColor: AppTheme.navy,
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),

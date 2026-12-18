@@ -34,13 +34,13 @@ class _SignatureCanvasPageState extends State<SignatureCanvasPage> {
         title: Text(
           widget.title,
           style: const TextStyle(
-            color: Colors.black,
+            color: AppTheme.navy,
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
         ),
         backgroundColor: AppTheme.primary,
-        foregroundColor: Colors.black,
+        foregroundColor: AppTheme.navy,
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
@@ -132,7 +132,7 @@ class _SignatureCanvasPageState extends State<SignatureCanvasPage> {
                             icon: const Icon(Icons.check, size: 18),
                             label: const Text('Confirmar'),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.black,
+                              backgroundColor: AppTheme.navy,
                               foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(vertical: 15),
                               shape: RoundedRectangleBorder(

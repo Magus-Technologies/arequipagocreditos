@@ -4,6 +4,7 @@ import '../../domain/entities/documento_firmado_entity.dart';
 import '../../presentation/pages/signature/firma_documento_page.dart';
 import '../../presentation/providers/auth_provider.dart';
 import '../../presentation/providers/financiamiento_servicio_provider.dart';
+import '../../theme/app_theme.dart';
 
 /// TK-0355: ventana flotante de las ADENDAS pendientes de firma (Yango / InDriver). TK-0353: también los DOCUMENTOS ADICIONALES que
 /// la empresa anexa a un financiamiento (`tipo == 'documento_adicional'`): se firman igual, cada uno con su propia firma.
@@ -114,7 +115,7 @@ class AdendaPendienteGate {
               child: ElevatedButton(
                 onPressed: () => Navigator.pop(dialogContext, true),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black87,
+                  backgroundColor: AppTheme.navy,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),

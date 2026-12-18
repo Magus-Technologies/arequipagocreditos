@@ -49,7 +49,7 @@ class EventoBannerDialog extends StatelessWidget {
                         left: 10,
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(20)),
+                          decoration: BoxDecoration(color: AppTheme.navy, borderRadius: BorderRadius.circular(20)),
                           child: const Text(
                             'NUEVO EVENTO',
                             style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 0.9, color: AppTheme.primary),
@@ -137,7 +137,7 @@ class EventoBannerDialog extends StatelessWidget {
       height: 120,
       color: AppTheme.primary,
       alignment: Alignment.center,
-      child: const Icon(Icons.celebration, size: 56, color: Colors.black87),
+      child: const Icon(Icons.celebration, size: 56, color: AppTheme.navy),
     );
   }
 }

@@ -25,6 +25,14 @@ Map<String, dynamic> _usoJson({Duration vence = const Duration(hours: 23), Strin
       'horas_vigencia': 24,
     };
 
+/// TK-0495: lo que el servidor agrega al uso cuando el cupón tiene los datos del local.
+Map<String, dynamic> _contactoJson({bool conMapa = true, bool conWhatsapp = true}) => {
+      'direccion': 'Av. Ejército 123, Yanahuara',
+      'ubicacion_url': conMapa ? 'https://maps.app.goo.gl/AbC123' : null,
+      'whatsapp': conWhatsapp ? '987654321' : null,
+      'whatsapp_url': conWhatsapp ? 'https://wa.me/51987654321' : null,
+    };
+
 Map<String, dynamic> _cuponJson({
   String tipo = 'monto_fijo',
   num valor = 10,
@@ -109,6 +117,31 @@ void main() {
 
       expect(uso.vigente, isFalse);
       expect(uso.restanteTexto, 'menos de 1 min');
+    });
+
+    test('TK-0495: el uso trae la dirección, el WhatsApp y los enlaces de Maps y WhatsApp del local', () {
+      final uso = UsoCuponModel.fromJson({..._usoJson(), ..._contactoJson()});
+
+      expect(uso.direccion, 'Av. Ejército 123, Yanahuara');
+      expect(uso.ubicacionUrl, 'https://maps.app.goo.gl/AbC123');
+      expect(uso.whatsapp, '987654321');
+      expect(uso.whatsappUrl, 'https://wa.me/51987654321');
+      expect(uso.tieneUbicacion, isTrue);
+      expect(uso.tieneWhatsapp, isTrue);
+    });
+
+    test('TK-0495: sin datos del local (null, vacío o servidor anterior) no hay ubicación ni WhatsApp', () {
+      for (final json in [
+        _usoJson(), // servidor anterior: sin los campos
+        {..._usoJson(), 'direccion': null, 'ubicacion_url': null, 'whatsapp': null, 'whatsapp_url': null},
+        {..._usoJson(), 'direccion': '  ', 'ubicacion_url': '', 'whatsapp': '', 'whatsapp_url': ' '},
+      ]) {
+        final uso = UsoCuponModel.fromJson(json);
+
+        expect(uso.tieneUbicacion, isFalse);
+        expect(uso.tieneWhatsapp, isFalse);
+        expect(uso.direccion, isNull);
+      }
     });
 
     test('una respuesta de un servidor anterior (sin código) no rompe nada', () {
@@ -208,6 +241,58 @@ void main() {
       expect(find.text('583921'), findsOneWidget);
       expect(find.text('Válido por 24 horas'), findsOneWidget);
       expect(find.text('Entendido'), findsOneWidget);
+    });
+
+    testWidgets('TK-0495: con la ubicación y el WhatsApp del local muestra los dos accesos y cada uno abre su enlace', (tester) async {
+      final abiertos = <Uri>[];
+      await _abrir(tester, (_) => CuponUsadoDialog(
+            uso: UsoCuponModel.fromJson({..._usoJson(), ..._contactoJson()}),
+            abrirEnlace: (uri) async {
+              abiertos.add(uri);
+              return true;
+            },
+          ));
+
+      expect(find.text('Dudas o consultas con Restaurante XYZ'), findsOneWidget);
+      expect(find.text('Cómo llegar'), findsOneWidget);
+      expect(find.text('Av. Ejército 123, Yanahuara'), findsOneWidget);
+      expect(find.text('Escribir por WhatsApp'), findsOneWidget);
+      expect(find.text('987654321'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('cupon_ubicacion')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('cupon_whatsapp')));
+      await tester.pump();
+
+      expect(abiertos.map((u) => u.toString()), ['https://maps.app.goo.gl/AbC123', 'https://wa.me/51987654321']);
+    });
+
+    testWidgets('TK-0495: solo con WhatsApp no sale el acceso a Maps, y sin ningún dato no sale el bloque', (tester) async {
+      await _abrir(tester, (_) => CuponUsadoDialog(uso: UsoCuponModel.fromJson({..._usoJson(), ..._contactoJson(conMapa: false)})));
+
+      expect(find.byKey(const Key('cupon_ubicacion')), findsNothing);
+      expect(find.byKey(const Key('cupon_whatsapp')), findsOneWidget);
+    });
+
+    testWidgets('TK-0495: un cupón sin datos del local se ve como antes', (tester) async {
+      await _abrir(tester, (_) => CuponUsadoDialog(uso: UsoCuponModel.fromJson(_usoJson())));
+
+      expect(find.byKey(const Key('cupon_codigo')), findsOneWidget);
+      expect(find.byKey(const Key('cupon_ubicacion')), findsNothing);
+      expect(find.byKey(const Key('cupon_whatsapp')), findsNothing);
+      expect(find.textContaining('Dudas o consultas'), findsNothing);
+    });
+
+    testWidgets('TK-0495: si no se puede abrir el enlace avisa y no se cae', (tester) async {
+      await _abrir(tester, (_) => CuponUsadoDialog(
+            uso: UsoCuponModel.fromJson({..._usoJson(), ..._contactoJson()}),
+            abrirEnlace: (uri) async => false,
+          ));
+
+      await tester.tap(find.byKey(const Key('cupon_whatsapp')));
+      await tester.pump();
+
+      expect(find.text('No se pudo abrir WhatsApp'), findsOneWidget);
     });
 
     testWidgets('al volver a verlo muestra cuánto le queda al código', (tester) async {

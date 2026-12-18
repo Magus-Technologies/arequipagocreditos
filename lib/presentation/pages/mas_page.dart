@@ -28,7 +28,7 @@ class MasPage extends StatelessWidget {
       _MasItem(
         icon: Icons.confirmation_number,
         title: 'Cupones',
-        color: AppTheme.primary,
+        color: AppTheme.navy,
         page: const CuponesPage(),
       ),
       _MasItem(
@@ -96,12 +96,12 @@ class MasPage extends StatelessWidget {
                         color: Colors.white.withAlpha((0.3 * 255).toInt()),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Icon(Icons.apps, color: Colors.black87, size: 22),
+                      child: const Icon(Icons.apps, color: AppTheme.navy, size: 22),
                     ),
                     const SizedBox(width: 12),
                     const Text(
                       'Más opciones',
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.black87),
+                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppTheme.navy),
                     ),
                   ],
                 ),
@@ -169,7 +169,7 @@ class _MasItem {
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.black87),
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppTheme.navy),
                 ),
               ),
               Icon(Icons.chevron_right_rounded, color: Colors.grey.shade400),

@@ -86,7 +86,7 @@ class BeneficioServicioCard extends StatelessWidget {
                         errorBuilder: (context, error, stackTrace) {
                           return Icon(
                             Icons.home_repair_service,
-                            color: AppTheme.primary,
+                            color: AppTheme.navy,
                             size: 32,
                           );
                         },
@@ -94,7 +94,7 @@ class BeneficioServicioCard extends StatelessWidget {
                     )
                   : Icon(
                       Icons.home_repair_service,
-                      color: AppTheme.primary,
+                      color: AppTheme.navy,
                       size: 32,
                     ),
             ),
@@ -114,7 +114,7 @@ class BeneficioServicioCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    color: AppTheme.navy,
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -264,7 +264,7 @@ class BeneficioServicioCard extends StatelessWidget {
           onPressed: onTap,
           style: TextButton.styleFrom(
             backgroundColor: AppTheme.primary.withAlpha((0.15 * 255).toInt()),
-            foregroundColor: Colors.black87,
+            foregroundColor: AppTheme.navy,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
@@ -368,7 +368,7 @@ class BeneficioServicioCard extends StatelessWidget {
                                   return Center(
                                     child: Icon(
                                       Icons.home_repair_service,
-                                      color: AppTheme.primary,
+                                      color: AppTheme.navy,
                                       size: 48,
                                     ),
                                   );
@@ -380,7 +380,7 @@ class BeneficioServicioCard extends StatelessWidget {
                                 child: Container(
                                   padding: const EdgeInsets.all(6),
                                   decoration: BoxDecoration(
-                                    color: Colors.black
+                                    color: AppTheme.navy
                                         .withAlpha((0.5 * 255).toInt()),
                                     borderRadius: BorderRadius.circular(20),
                                   ),

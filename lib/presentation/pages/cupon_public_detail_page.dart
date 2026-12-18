@@ -79,7 +79,7 @@ class CuponPublicDetailPage extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: IconButton(
-                              icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black87),
+                              icon: const Icon(Icons.arrow_back_ios_new, color: AppTheme.navy),
                               onPressed: () => Navigator.pop(context),
                             ),
                           ),
@@ -96,7 +96,7 @@ class CuponPublicDetailPage extends StatelessWidget {
                             child: Text(
                               cupon.valorFormateado,
                               style: const TextStyle(
-                                color: Colors.black87,
+                                color: AppTheme.navy,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 14,
                               ),

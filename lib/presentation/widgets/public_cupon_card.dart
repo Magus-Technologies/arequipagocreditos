@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:arequipagocreditos/data/models/cupon_public_model.dart';
 import '../../core/constants/api_constants.dart';
+import '../../theme/app_theme.dart';
 
 class PublicCuponCard extends StatelessWidget {
   final CuponPublicModel cupon;
@@ -59,7 +60,7 @@ class PublicCuponCard extends StatelessWidget {
                         cupon.descripcion ?? '',
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 14, color: Colors.black87),
+                        style: const TextStyle(fontSize: 14, color: AppTheme.navy),
                       ),
                       const SizedBox(height: 12),
                       Row(

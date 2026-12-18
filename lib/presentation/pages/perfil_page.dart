@@ -23,6 +23,13 @@ class PerfilPage extends StatefulWidget {
 
 class _PerfilPageState extends State<PerfilPage> {
   bool _isUploadingImage = false;
+  final ValueNotifier<int> _recargarDocumentos = ValueNotifier<int>(0);
+
+  @override
+  void dispose() {
+    _recargarDocumentos.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -155,7 +162,7 @@ class _PerfilPageState extends State<PerfilPage> {
                 child: IconButton(
                   icon: const Icon(
                     Icons.arrow_back_ios_new,
-                    color: Colors.black87,
+                    color: AppTheme.navy,
                     size: 20,
                   ),
                   onPressed: () => Navigator.pop(context),
@@ -168,7 +175,7 @@ class _PerfilPageState extends State<PerfilPage> {
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    color: AppTheme.navy,
                   ),
                 ),
               ),
@@ -197,7 +204,7 @@ class _PerfilPageState extends State<PerfilPage> {
                         fontSize: 20,
                         height: 1.2,
                         fontWeight: FontWeight.bold,
-                        color: Colors.black87,
+                        color: AppTheme.navy,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -211,7 +218,7 @@ class _PerfilPageState extends State<PerfilPage> {
                         conductor != null ? 'DNI: ${conductor.nroDocumento}' : '',
                         style: const TextStyle(
                           fontSize: 13.5,
-                          color: Colors.black87,
+                          color: AppTheme.navy,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -268,7 +275,7 @@ class _PerfilPageState extends State<PerfilPage> {
                   else
                     VehiculoInfoCard(conductor: conductor),
                   // Los documentos que su formulario del dashboard también tiene: subirlos o cambiarlos desde aquí (quedan en revisión).
-                  MisDocumentosCard(servicio: widget.documentosServicio),
+                  MisDocumentosCard(servicio: widget.documentosServicio, recargar: _recargarDocumentos),
                   const SizedBox(height: 24),
                   // Botón de Cerrar Sesión
                   Container(
@@ -310,6 +317,7 @@ class _PerfilPageState extends State<PerfilPage> {
 
   /// Al deslizar hacia abajo: vuelve a pedir el perfil al servidor y avisa de los documentos del vehículo vencidos o por vencer.
   Future<void> _refrescar(AuthProvider authProvider) async {
+    _recargarDocumentos.value++;
     await authProvider.refreshUserDataFromRemote();
     if (!mounted) return;
 
@@ -457,7 +465,7 @@ class _PerfilPageState extends State<PerfilPage> {
           ),
           TextButton(
             onPressed: _isUploadingImage ? null : _changeProfilePicture,
-            style: TextButton.styleFrom(foregroundColor: Colors.black87, padding: const EdgeInsets.symmetric(horizontal: 10)),
+            style: TextButton.styleFrom(foregroundColor: AppTheme.navy, padding: const EdgeInsets.symmetric(horizontal: 10)),
             child: Text(personalizada ? 'Cambiar' : 'Editar', style: const TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],

@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../data/models/evento_models.dart';
 import '../providers/evento_provider.dart';
+import '../../theme/app_theme.dart';
 
 /// Cómo se comparte un archivo (hoja de compartir del celular: WhatsApp, correo, Drive…). Solo se cambia en pruebas.
 typedef CompartirArchivo = Future<void> Function(File archivo, String texto);
@@ -180,7 +181,7 @@ class _EventoTicketAccionesState extends State<EventoTicketAcciones> {
             children: [
               cargando
                   ? const SizedBox(height: 22, width: 22, child: CircularProgressIndicator(strokeWidth: 2))
-                  : Icon(icono, size: 22, color: _ocupado != null ? Colors.grey.shade400 : Colors.black87),
+                  : Icon(icono, size: 22, color: _ocupado != null ? Colors.grey.shade400 : AppTheme.navy),
               const SizedBox(height: 4),
               Text(
                 texto,
@@ -190,7 +191,7 @@ class _EventoTicketAccionesState extends State<EventoTicketAcciones> {
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
                   height: 1.15,
-                  color: _ocupado != null ? Colors.grey.shade500 : Colors.black87,
+                  color: _ocupado != null ? Colors.grey.shade500 : AppTheme.navy,
                 ),
               ),
             ],

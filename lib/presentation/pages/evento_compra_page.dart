@@ -12,6 +12,7 @@ import '../providers/evento_provider.dart';
 import '../widgets/image_full_screen_view.dart';
 import 'evento_mis_tickets_page.dart';
 import 'evento_pago_page.dart';
+import '../../theme/app_theme.dart';
 
 /// Paso 2: cuántos tickets, pago con el QR y la CAPTURA del pago. La captura es OBLIGATORIA: la compra solo se registra al enviarla
 /// junto con la cantidad (5-nov, Rodrigo: «si o sí es obligatoria la captura»). Antes la compra se registraba primero y la captura
@@ -256,7 +257,7 @@ class _EventoCompraPageState extends State<EventoCompraPage> {
           height: 24,
           width: 24,
           alignment: Alignment.center,
-          decoration: const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+          decoration: const BoxDecoration(color: AppTheme.navy, shape: BoxShape.circle),
           child: Text(numero, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Colors.white)),
         ),
         const SizedBox(width: 10),
@@ -363,7 +364,7 @@ class _EventoCompraPageState extends State<EventoCompraPage> {
                   : Icon(captura == null ? Icons.add_photo_alternate_outlined : Icons.swap_horiz_rounded),
               label: Text(captura == null ? 'Elegir captura del pago' : 'Cambiar captura'),
               style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.black,
+                foregroundColor: AppTheme.navy,
                 side: const BorderSide(color: Colors.black54),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
@@ -484,7 +485,7 @@ class _EventoCompraPageState extends State<EventoCompraPage> {
       onPressed: onPressed,
       icon: Icon(icono),
       style: IconButton.styleFrom(
-        backgroundColor: Colors.black,
+        backgroundColor: AppTheme.navy,
         foregroundColor: Colors.white,
         disabledBackgroundColor: Colors.grey.shade200,
         disabledForegroundColor: Colors.grey.shade400,

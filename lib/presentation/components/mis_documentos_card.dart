@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 import '../../core/errors/exceptions.dart';
+import '../../core/utils/descargar_documento.dart';
 import '../../core/utils/elegir_documento.dart';
 import '../../data/datasources/documentos_pendientes_remote_datasource.dart';
+import '../pages/pdf_viewer_page.dart';
 import '../providers/auth_provider.dart';
+import '../widgets/image_full_screen_view.dart';
 import 'perfil_seccion_card.dart';
+import '../../theme/app_theme.dart';
 
 /// «Mis documentos» del perfil: los mismos documentos que tiene su formulario en el dashboard (DNI, recibo, licencia, tarjeta de
 /// propiedad, SOAT…, según su tipo de cliente), cada uno con su estado.
@@ -15,12 +19,26 @@ import 'perfil_seccion_card.dart';
 /// directo: lo que sube queda «En revisión» hasta que el personal lo apruebe en el dashboard; si lo rechaza se muestra el motivo y se
 /// sube otro. Si su tipo de cliente no tiene lista, la tarjeta no se dibuja.
 class MisDocumentosCard extends StatefulWidget {
-  const MisDocumentosCard({super.key, this.servicio, this.elegirDocumento = elegirDocumentoDelCelular});
+  const MisDocumentosCard({
+    super.key,
+    this.servicio,
+    this.elegirDocumento = elegirDocumentoDelCelular,
+    this.obtener = bajarBytes,
+    this.guardar = guardarEnElCelular,
+    this.recargar,
+  });
+
+  /// Cambia cuando la pantalla pide volver a consultar (deslizar hacia abajo): así aparece lo que el asesor acaba de cargar.
+  final Listenable? recargar;
 
   /// Solo para pruebas: el servicio que consulta y sube los documentos.
   final DocumentosPendientesRemoteDataSource? servicio;
 
   final ElegirDocumento elegirDocumento;
+
+  /// Solo para pruebas: cómo se bajan y se guardan los documentos.
+  final ObtenerBytes obtener;
+  final GuardarEnElCelular guardar;
 
   @override
   State<MisDocumentosCard> createState() => _MisDocumentosCardState();
@@ -38,7 +56,14 @@ class _MisDocumentosCardState extends State<MisDocumentosCard> {
   @override
   void initState() {
     super.initState();
+    widget.recargar?.addListener(_cargar);
     WidgetsBinding.instance.addPostFrameCallback((_) => _cargar());
+  }
+
+  @override
+  void dispose() {
+    widget.recargar?.removeListener(_cargar);
+    super.dispose();
   }
 
   Future<void> _cargar() async {
@@ -105,6 +130,44 @@ class _MisDocumentosCardState extends State<MisDocumentosCard> {
     }
   }
 
+  /// La dirección del archivo guardado y su extensión; null si no hay archivo que mostrar.
+  ({String url, String extension})? _archivoDe(Map<String, dynamic> documento) {
+    final archivo = documento['archivo'];
+    final cliente = context.read<AuthProvider>().currentUser;
+    if (archivo is! Map || cliente == null) return null;
+    final id = int.tryParse('${archivo['documento_id']}');
+    if (id == null) return null;
+
+    return (
+      url: _servicio.urlArchivo(clienteId: cliente.idConductor, nroDocumento: cliente.nroDocumento, documentoId: id),
+      extension: '${archivo['extension'] ?? ''}'.toLowerCase(),
+    );
+  }
+
+  static const _imagenes = ['jpg', 'jpeg', 'png', 'webp'];
+
+  void _ver(String etiqueta, String codigo, ({String url, String extension}) archivo) {
+    final esImagen = _imagenes.contains(archivo.extension);
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => esImagen
+            ? ImageFullScreenView(imageUrl: archivo.url, heroTag: 'mis_documentos_$codigo', title: etiqueta)
+            : PdfViewerPage(title: etiqueta, pdfUrl: archivo.url),
+      ),
+    );
+  }
+
+  Widget _accionDeArchivo({required Key key, required String ayuda, required IconData icono, required VoidCallback alTocar}) => IconButton(
+        key: key,
+        tooltip: ayuda,
+        onPressed: alTocar,
+        icon: Icon(icono, size: 20, color: AppTheme.navy),
+        visualDensity: VisualDensity.compact,
+        padding: EdgeInsets.zero,
+        constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
+      );
+
   @override
   Widget build(BuildContext context) {
     final documentos = _documentos;
@@ -133,7 +196,7 @@ class _MisDocumentosCardState extends State<MisDocumentosCard> {
                   onPressed: _cargando ? null : _cargar,
                   icon: const Icon(Icons.refresh, size: 18),
                   label: const Text('Reintentar'),
-                  style: TextButton.styleFrom(foregroundColor: Colors.black87),
+                  style: TextButton.styleFrom(foregroundColor: AppTheme.navy),
                 ),
               ],
             )
@@ -185,7 +248,7 @@ class _MisDocumentosCardState extends State<MisDocumentosCard> {
       estado = 'Tu aviso pide subir uno vigente.';
       accion = puedeSubir ? 'Subir nuevo' : null;
     } else if (guardado) {
-      icono = Icons.check_circle_outline;
+      icono = Icons.description_outlined;
       color = Colors.green.shade700;
       final fecha = documento['guardado_fecha']?.toString();
       estado = fecha == null || fecha.isEmpty ? 'Guardado' : 'Guardado el ${fechaLegible(fecha)}';
@@ -199,6 +262,10 @@ class _MisDocumentosCardState extends State<MisDocumentosCard> {
     }
 
     final subiendo = _subiendo == codigo;
+    final etiqueta = documento['etiqueta'].toString();
+    final archivo = _archivoDe(documento);
+    // Aprobado (o cargado por su asesor) y sin nada pendiente: el check verde de la derecha.
+    final aprobado = guardado && !enAlerta && estadoEnvio == null;
 
     return Row(
       key: Key('doc_$codigo'),
@@ -217,7 +284,7 @@ class _MisDocumentosCardState extends State<MisDocumentosCard> {
             children: [
               Text(
                 documento['etiqueta'].toString(),
-                style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: Colors.black87, height: 1.2),
+                style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: AppTheme.navy, height: 1.2),
               ),
               const SizedBox(height: 2),
               Text(estado, key: Key('doc_estado_$codigo'), style: TextStyle(fontSize: 12.5, color: color, height: 1.25)),
@@ -225,6 +292,34 @@ class _MisDocumentosCardState extends State<MisDocumentosCard> {
           ),
         ),
         const SizedBox(width: 8),
+        if (archivo != null) ...[
+          // Un Word que cargó el asesor no se puede mostrar aquí: solo se descarga.
+          if (archivo.extension == 'pdf' || _imagenes.contains(archivo.extension))
+            _accionDeArchivo(
+              key: Key('doc_ver_$codigo'),
+              ayuda: 'Ver',
+              icono: Icons.visibility_outlined,
+              alTocar: () => _ver(etiqueta, codigo, archivo),
+            ),
+          _accionDeArchivo(
+            key: Key('doc_descargar_$codigo'),
+            ayuda: 'Descargar',
+            icono: Icons.download_rounded,
+            alTocar: () => descargarDocumento(
+              context,
+              url: archivo.url,
+              nombre: nombreDeArchivo(etiqueta, archivo.extension.isEmpty ? 'jpg' : archivo.extension),
+              obtener: widget.obtener,
+              guardar: widget.guardar,
+            ),
+          ),
+        ],
+        if (aprobado)
+          Padding(
+            key: Key('doc_check_$codigo'),
+            padding: const EdgeInsets.only(top: 6, left: 4),
+            child: Icon(Icons.check_circle, size: 22, color: Colors.green.shade600),
+          ),
         if (subiendo)
           const Padding(
             padding: EdgeInsets.only(top: 8, right: 12),
@@ -235,7 +330,7 @@ class _MisDocumentosCardState extends State<MisDocumentosCard> {
             key: Key('doc_subir_$codigo'),
             onPressed: _subiendo == null ? () => _subir(documento) : null,
             style: TextButton.styleFrom(
-              foregroundColor: Colors.black87,
+              foregroundColor: AppTheme.navy,
               visualDensity: VisualDensity.compact,
               padding: const EdgeInsets.symmetric(horizontal: 10),
             ),

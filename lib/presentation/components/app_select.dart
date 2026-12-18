@@ -77,7 +77,7 @@ class AppSelect extends StatefulWidget {
   State<AppSelect> createState() => _AppSelectState();
 }
 
-const TextStyle _estiloValor = TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: Colors.black);
+const TextStyle _estiloValor = TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: AppTheme.navy);
 
 class _AppSelectState extends State<AppSelect> {
   /// Mientras la hoja está abierta el campo se pinta enfocado (borde amarillo), igual que el desplegable que reemplaza.
@@ -152,13 +152,13 @@ class _AppSelectState extends State<AppSelect> {
             decoration: InputDecoration(
               labelText: widget.label,
               labelStyle: const TextStyle(color: Colors.black45),
-              prefixIcon: Icon(widget.icon, color: Colors.black87, size: 22),
+              prefixIcon: Icon(widget.icon, color: AppTheme.navy, size: 22),
               suffixIcon: Icon(Icons.keyboard_arrow_down_rounded, color: habilitado ? Colors.black45 : Colors.black26),
               filled: true,
               fillColor: Colors.grey[100],
               border: OutlineInputBorder(borderRadius: radio, borderSide: BorderSide.none),
               enabledBorder: OutlineInputBorder(borderRadius: radio, borderSide: BorderSide.none),
-              focusedBorder: OutlineInputBorder(borderRadius: radio, borderSide: BorderSide(color: AppTheme.primary, width: 2)),
+              focusedBorder: OutlineInputBorder(borderRadius: radio, borderSide: BorderSide(color: AppTheme.navy, width: 2)),
             ),
             child: Text(
               // Con el campo vacío igual se deja un texto para que la línea ocupe su alto y no se achique frente a los vecinos.
@@ -197,7 +197,7 @@ class _AppSelectState extends State<AppSelect> {
         decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(15)),
         child: Row(
           children: [
-            Icon(widget.icon, color: Colors.black87, size: 22),
+            Icon(widget.icon, color: AppTheme.navy, size: 22),
             const SizedBox(width: 12),
             const Expanded(
               child: Text('Cargando...', style: TextStyle(fontSize: 15, color: Colors.black45)),
@@ -349,10 +349,10 @@ class _HojaOpcionesState extends State<_HojaOpciones> {
     return Theme(
       // El tema global trae el lila de Material 3: dentro de la hoja el cursor, la selección y las ondas siguen la paleta del app.
       data: tema.copyWith(
-        colorScheme: tema.colorScheme.copyWith(primary: Colors.black, surfaceTint: Colors.transparent),
+        colorScheme: tema.colorScheme.copyWith(primary: AppTheme.navy, surfaceTint: Colors.transparent),
         textSelectionTheme: TextSelectionThemeData(
-          cursorColor: Colors.black,
-          selectionHandleColor: Colors.black,
+          cursorColor: AppTheme.navy,
+          selectionHandleColor: AppTheme.navy,
           selectionColor: AppTheme.primary.withValues(alpha: 0.35),
         ),
       ),
@@ -406,7 +406,7 @@ class _HojaOpcionesState extends State<_HojaOpciones> {
           header: true,
           child: Text(
             widget.titulo,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy),
           ),
         ),
       ),
@@ -426,7 +426,7 @@ class _HojaOpcionesState extends State<_HojaOpciones> {
         decoration: InputDecoration(
           hintText: 'Buscar',
           hintStyle: const TextStyle(color: Colors.black45),
-          prefixIcon: const Icon(Icons.search_rounded, color: Colors.black87, size: 22),
+          prefixIcon: const Icon(Icons.search_rounded, color: AppTheme.navy, size: 22),
           suffixIcon: _buscador.text.isEmpty
               ? null
               : IconButton(
@@ -442,7 +442,7 @@ class _HojaOpcionesState extends State<_HojaOpciones> {
           fillColor: Colors.grey[100],
           border: OutlineInputBorder(borderRadius: radio, borderSide: BorderSide.none),
           enabledBorder: OutlineInputBorder(borderRadius: radio, borderSide: BorderSide.none),
-          focusedBorder: OutlineInputBorder(borderRadius: radio, borderSide: BorderSide(color: AppTheme.primary, width: 2)),
+          focusedBorder: OutlineInputBorder(borderRadius: radio, borderSide: BorderSide(color: AppTheme.navy, width: 2)),
         ),
       ),
     );
@@ -513,13 +513,13 @@ class _FilaOpcion extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 15,
-                      color: Colors.black87,
+                      color: AppTheme.navy,
                       fontWeight: seleccionada ? FontWeight.w700 : FontWeight.w400,
                     ),
                   ),
                 ),
                 // El color primario del app es amarillo y sobre blanco no se lee: el check va oscuro.
-                if (seleccionada) const Icon(Icons.check_rounded, color: Colors.black87, size: 22),
+                if (seleccionada) const Icon(Icons.check_rounded, color: AppTheme.navy, size: 22),
               ],
             ),
           ),

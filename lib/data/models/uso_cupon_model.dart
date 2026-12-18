@@ -15,6 +15,10 @@ class UsoCuponModel extends UsoCuponEntity {
     required super.venceAt,
     super.usosRestantes,
     super.horasVigencia,
+    super.direccion,
+    super.ubicacionUrl,
+    super.whatsapp,
+    super.whatsappUrl,
   });
 
   factory UsoCuponModel.fromJson(Map<String, dynamic> json) {
@@ -29,6 +33,11 @@ class UsoCuponModel extends UsoCuponEntity {
       if (value is int) return value;
       if (value is num) return value.toInt();
       return int.tryParse(value.toString());
+    }
+
+    String? textoOnull(dynamic value) {
+      final texto = value?.toString().trim() ?? '';
+      return texto.isEmpty ? null : texto;
     }
 
     final horas = toIntOrNull(json['horas_vigencia']) ?? 24;
@@ -50,6 +59,10 @@ class UsoCuponModel extends UsoCuponEntity {
       venceAt: DateTime.tryParse((json['vence_at'] ?? '').toString()) ?? DateTime.now().add(Duration(hours: horas)),
       usosRestantes: toIntOrNull(json['usos_restantes']),
       horasVigencia: horas,
+      direccion: textoOnull(json['direccion']),
+      ubicacionUrl: textoOnull(json['ubicacion_url']),
+      whatsapp: textoOnull(json['whatsapp']),
+      whatsappUrl: textoOnull(json['whatsapp_url']),
     );
   }
 }

@@ -67,7 +67,7 @@ class _MisFinanciamientosPageState extends State<MisFinanciamientosPage> {
                     builder: (context, provider, _) {
                       return RefreshIndicator(
                         onRefresh: _loadFinanciamientos,
-                        color: AppTheme.primary,
+                        color: AppTheme.navy,
                         child: _buildContent(provider),
                       );
                     },
@@ -92,7 +92,7 @@ class _MisFinanciamientosPageState extends State<MisFinanciamientosPage> {
               borderRadius: BorderRadius.circular(12),
             ),
             child: IconButton(
-              icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black87, size: 20),
+              icon: const Icon(Icons.arrow_back_ios_new, color: AppTheme.navy, size: 20),
               onPressed: () => Navigator.pop(context),
             ),
           ),
@@ -100,7 +100,7 @@ class _MisFinanciamientosPageState extends State<MisFinanciamientosPage> {
             child: Text(
               'Mis Financiamientos',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy),
             ),
           ),
           const SizedBox(width: 48),
@@ -232,7 +232,7 @@ class _FinanciamientoRow extends StatelessWidget {
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
-                          color: Colors.black87,
+                          color: AppTheme.navy,
                         ),
                       ),
                       const SizedBox(height: 2),

@@ -59,7 +59,7 @@ class _HistorialCompletoPageState extends State<HistorialCompletoPage> {
                       child: IconButton(
                         icon: const Icon(
                           Icons.arrow_back_ios_new,
-                          color: Colors.black87,
+                          color: AppTheme.navy,
                           size: 20,
                         ),
                         onPressed: () => Navigator.pop(context),
@@ -72,7 +72,7 @@ class _HistorialCompletoPageState extends State<HistorialCompletoPage> {
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+                          color: AppTheme.navy,
                         ),
                       ),
                     ),
@@ -90,12 +90,12 @@ class _HistorialCompletoPageState extends State<HistorialCompletoPage> {
                     //                 height: 20,
                     //                 child: CircularProgressIndicator(
                     //                   strokeWidth: 2,
-                    //                   valueColor: AlwaysStoppedAnimation<Color>(Colors.black87),
+                    //                   valueColor: AlwaysStoppedAnimation<Color>(AppTheme.navy),
                     //                 ),
                     //               )
                     //             : const Icon(
                     //                 Icons.analytics_outlined,
-                    //                 color: Colors.black87,
+                    //                 color: AppTheme.navy,
                     //                 size: 20,
                     //               ),
                     //         onPressed: authProvider.isLoading ? null : () {
@@ -307,7 +307,7 @@ class _HistorialCompletoPageState extends State<HistorialCompletoPage> {
 
   Widget _buildFiltroChip(String valor, String label, IconData icono, [Color? color]) {
     final isSelected = _filtroSeleccionado == valor;
-    final chipColor = color ?? AppTheme.primary;
+    final chipColor = color ?? AppTheme.navy;
     
     return FilterChip(
       selected: isSelected,

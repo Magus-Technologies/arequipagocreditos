@@ -116,7 +116,7 @@ class _HeaderState extends State<Header> with WidgetsBindingObserver {
                     Text(
                       'Hola, ${widget.conductor.nombres.split(' ')[0]} 👋',
                       style: const TextStyle(
-                        color: Colors.black,
+                        color: AppTheme.navy,
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                       ),
@@ -135,7 +135,7 @@ class _HeaderState extends State<Header> with WidgetsBindingObserver {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Próximamente: Soporte técnico'),
-                          backgroundColor: Colors.blue,
+                          backgroundColor: AppTheme.navy,
                         ),
                       );
                     },
@@ -202,13 +202,13 @@ class _HeaderState extends State<Header> with WidgetsBindingObserver {
                   children: [
                     Expanded(
                       child: _CompactStat(
-                        icon: const Icon(Icons.credit_card_rounded, color: Color(0xFFF7D046), size: 15),
+                        icon: const Icon(Icons.credit_card_rounded, color: AppTheme.primary, size: 15),
                         label: 'Créditos activos',
                         value: resumenProvider.loading
                             ? '-'
                             : (resumen != null ? resumen.creditosActivos.toString() : '-'),
-                        primaryColor: const Color(0xFF1B2A4A),
-                        secondaryColor: const Color(0xFF2C4470),
+                        primaryColor: AppTheme.navy,
+                        secondaryColor: AppTheme.navyClaro,
                         onTap: () {
                           Navigator.push(
                             context,
@@ -322,7 +322,7 @@ class _HeaderState extends State<Header> with WidgetsBindingObserver {
                           style: TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
-                            color: Colors.black87,
+                            color: AppTheme.navy,
                           ),
                         ),
                         // Acciones del panel. Se leen del provider (no de la
@@ -520,7 +520,7 @@ class _OpcionMenu extends StatelessWidget {
       children: [
         Icon(icono, size: 20, color: color ?? Colors.black54),
         const SizedBox(width: 12),
-        Text(texto, style: TextStyle(fontSize: 14, color: color ?? Colors.black87)),
+        Text(texto, style: TextStyle(fontSize: 14, color: color ?? AppTheme.navy)),
       ],
     );
   }
@@ -716,7 +716,7 @@ class _NotificationItem extends StatelessWidget {
     final isRead = notification.isRead;
 
     // Colores y diseño basado en el tipo
-    final Color primaryColor = isBirthday ? Colors.pink : AppTheme.primary;
+    final Color primaryColor = isBirthday ? Colors.pink : AppTheme.navy;
     final IconData icon = isBirthday ? Icons.cake : Icons.notifications;
 
     return Container(
@@ -780,7 +780,7 @@ class _NotificationItem extends StatelessWidget {
                                     isRead ? FontWeight.w600 : FontWeight.bold,
                                 fontSize: 15,
                                 color:
-                                    isRead ? Colors.grey[600] : Colors.black87,
+                                    isRead ? Colors.grey[600] : AppTheme.navy,
                               ),
                             ),
                           ),

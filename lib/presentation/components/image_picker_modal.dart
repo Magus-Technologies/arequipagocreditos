@@ -119,7 +119,7 @@ class ImagePickerModal extends StatelessWidget {
               child: Icon(
                 icon,
                 size: 24,
-                color: AppTheme.primary,
+                color: AppTheme.navy,
               ),
             ),
             const SizedBox(height: 8),

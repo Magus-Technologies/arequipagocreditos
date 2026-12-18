@@ -62,7 +62,7 @@ class _MiNivelPageState extends State<MiNivelPage> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: IconButton(
-                          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black87, size: 20),
+                          icon: const Icon(Icons.arrow_back_ios_new, color: AppTheme.navy, size: 20),
                           onPressed: () => Navigator.pop(context),
                         ),
                       ),
@@ -70,7 +70,7 @@ class _MiNivelPageState extends State<MiNivelPage> {
                         child: Text(
                           'Mi Nivel',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.black87),
+                          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppTheme.navy),
                         ),
                       ),
                       Consumer<NivelTallerProvider>(
@@ -87,10 +87,10 @@ class _MiNivelPageState extends State<MiNivelPage> {
                                       height: 20,
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2,
-                                        valueColor: AlwaysStoppedAnimation<Color>(Colors.black87),
+                                        valueColor: AlwaysStoppedAnimation<Color>(AppTheme.navy),
                                       ),
                                     )
-                                  : const Icon(Icons.refresh, color: Colors.black87, size: 20),
+                                  : const Icon(Icons.refresh, color: AppTheme.navy, size: 20),
                               onPressed: nivelProvider.isLoading ? null : _loadData,
                             ),
                           );
@@ -181,7 +181,7 @@ class _MiNivelPageState extends State<MiNivelPage> {
           top: 160,
           child: RefreshIndicator(
             onRefresh: _loadData,
-            color: AppTheme.primary,
+            color: AppTheme.navy,
             backgroundColor: Colors.white,
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
@@ -277,7 +277,7 @@ class _ProgresoNivelHero extends StatelessWidget {
               value: nivel.progresoSiguienteNivel,
               minHeight: 8,
               backgroundColor: Colors.white,
-              valueColor: const AlwaysStoppedAnimation<Color>(Colors.blue),
+              valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.navy),
             ),
           ),
         ),
@@ -330,7 +330,7 @@ class _NivelActualCard extends StatelessWidget {
                 Text(
                   nivel.nombreNivelActual ?? 'Aún sin nivel',
                   key: const Key('nivel_actual_nombre'),
-                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF1F2937)),
+                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.navy),
                 ),
                 const SizedBox(height: 2),
                 Text(textoFinalizados, style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
@@ -357,7 +357,7 @@ class _PorcentajeColumna extends StatelessWidget {
       style: TextStyle(
         fontWeight: FontWeight.bold,
         fontSize: 14,
-        color: esActual ? const Color(0xFF1F2937) : Colors.grey.shade700,
+        color: esActual ? AppTheme.navy : Colors.grey.shade700,
       ),
     );
   }
@@ -439,7 +439,7 @@ class _TablaNivelesCard extends StatelessWidget {
                         children: [
                           Text(
                             info.nombreVisible,
-                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF1F2937)),
+                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppTheme.navy),
                           ),
                           Text(
                             '${info.financiamientosRequeridos} financiamientos finalizados',

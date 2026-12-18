@@ -60,7 +60,7 @@ class _OrdenesPagoPageState extends State<OrdenesPagoPage> {
       backgroundColor: const Color(0xFFF5F6F8),
       appBar: AppBar(
         backgroundColor: AppTheme.brandYellow,
-        foregroundColor: Colors.black,
+        foregroundColor: AppTheme.navy,
         elevation: 0,
         title: const Text(
           'Mis órdenes de pago',
@@ -181,7 +181,7 @@ class _OrdenesPagoPageState extends State<OrdenesPagoPage> {
                   child: Icon(
                     _iconoTipo(orden.tipoPagoId),
                     size: 21,
-                    color: inactiva ? Colors.grey.shade500 : Colors.black87,
+                    color: inactiva ? Colors.grey.shade500 : AppTheme.navy,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -195,7 +195,7 @@ class _OrdenesPagoPageState extends State<OrdenesPagoPage> {
                           fontSize: 13.5,
                           fontWeight: FontWeight.bold,
                           color:
-                              inactiva ? Colors.grey.shade600 : Colors.black87,
+                              inactiva ? Colors.grey.shade600 : AppTheme.navy,
                         ),
                       ),
                       const SizedBox(height: 3),
@@ -205,7 +205,7 @@ class _OrdenesPagoPageState extends State<OrdenesPagoPage> {
                           fontSize: 21,
                           fontWeight: FontWeight.bold,
                           height: 1.15,
-                          color: inactiva ? Colors.grey.shade500 : Colors.black,
+                          color: inactiva ? Colors.grey.shade500 : AppTheme.navy,
                         ),
                       ),
                     ],
@@ -260,7 +260,7 @@ class _OrdenesPagoPageState extends State<OrdenesPagoPage> {
                     onPressed: () => _abrirVoucher(orden),
                     icon: const Icon(Icons.description_outlined, size: 17),
                     style: TextButton.styleFrom(
-                      foregroundColor: const Color(0xFF16233C),
+                      foregroundColor: AppTheme.navy,
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       visualDensity: VisualDensity.compact,
                     ),
@@ -324,7 +324,7 @@ class _OrdenesPagoPageState extends State<OrdenesPagoPage> {
                       fontWeight: FontWeight.bold,
                       letterSpacing: 3,
                       height: 1.15,
-                      color: inactiva ? Colors.grey.shade500 : Colors.black,
+                      color: inactiva ? Colors.grey.shade500 : AppTheme.navy,
                       decoration: inactiva ? TextDecoration.lineThrough : null,
                     ),
                   ),
@@ -339,7 +339,7 @@ class _OrdenesPagoPageState extends State<OrdenesPagoPage> {
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.copy_rounded,
-                    size: 17, color: Colors.black87),
+                    size: 17, color: AppTheme.navy),
               ),
           ],
         ),
@@ -535,7 +535,7 @@ class _OrdenesPagoPageState extends State<OrdenesPagoPage> {
               : Icons.history,
           size: 18,
         ),
-        style: TextButton.styleFrom(foregroundColor: Colors.black87),
+        style: TextButton.styleFrom(foregroundColor: AppTheme.navy),
         label: Text(
           provider.incluirHistorial ? 'Ocultar historial' : 'Ver historial',
           style: const TextStyle(fontWeight: FontWeight.w600),
@@ -586,7 +586,7 @@ class _OrdenesPagoPageState extends State<OrdenesPagoPage> {
             ElevatedButton(
               onPressed: () => _cargar(),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.black,
+                backgroundColor: AppTheme.navy,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),

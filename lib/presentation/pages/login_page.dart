@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../core/utils/biometria_celular.dart';
 import '../providers/auth_provider.dart';
+import '../../theme/app_theme.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -230,7 +231,7 @@ class _LoginPageState extends State<LoginPage> {
                                 onTap: authProvider.isLoading ? null : _loginWithBiometrics,
                                 child: Column(
                                   children: [
-                                    Icon(Icons.fingerprint, size: 52, color: Colors.black87),
+                                    Icon(Icons.fingerprint, size: 52, color: AppTheme.navy),
                                     const SizedBox(height: 4),
                                     const Text(
                                       'Ingresar con biometría',
@@ -256,7 +257,7 @@ class _LoginPageState extends State<LoginPage> {
                               child: ElevatedButton(
                                 onPressed: authProvider.isLoading ? null : _login,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.black87,
+                                  backgroundColor: AppTheme.navy,
                                   foregroundColor: Colors.white,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
@@ -319,7 +320,7 @@ class _LoginPageState extends State<LoginPage> {
                                   child: const Text(
                                     "¿Olvidó su contraseña?",
                                     style: TextStyle(
-                                      color: Colors.black,
+                                      color: AppTheme.navy,
                                       fontSize: 15,
                                       fontWeight: FontWeight.normal,
                                       decoration: TextDecoration.underline,
@@ -373,7 +374,7 @@ class _LoginPageState extends State<LoginPage> {
                                     Text(
                                       'MagusTechnologies',
                                       style: TextStyle(
-                                        color: Colors.black87,
+                                        color: AppTheme.navy,
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,
                                       ),

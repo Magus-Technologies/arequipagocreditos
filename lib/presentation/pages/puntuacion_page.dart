@@ -84,7 +84,7 @@ class _PuntuacionPageState extends State<PuntuacionPage>
                           child: IconButton(
                             icon: const Icon(
                               Icons.arrow_back_ios_new,
-                              color: Colors.black87,
+                              color: AppTheme.navy,
                               size: 20,
                             ),
                             onPressed: () => Navigator.pop(context),
@@ -97,7 +97,7 @@ class _PuntuacionPageState extends State<PuntuacionPage>
                             style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: Colors.black87,
+                              color: AppTheme.navy,
                             ),
                           ),
                         ),
@@ -115,12 +115,12 @@ class _PuntuacionPageState extends State<PuntuacionPage>
                                       height: 20,
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2,
-                                        valueColor: AlwaysStoppedAnimation<Color>(Colors.black87),
+                                        valueColor: AlwaysStoppedAnimation<Color>(AppTheme.navy),
                                       ),
                                     )
                                   : const Icon(
                                       Icons.refresh,
-                                      color: Colors.black87,
+                                      color: AppTheme.navy,
                                       size: 20,
                                     ),
                                 onPressed: puntuacionProvider.isLoading ? null : _loadData,
@@ -253,7 +253,7 @@ class _PuntuacionPageState extends State<PuntuacionPage>
 
     return RefreshIndicator(
       onRefresh: _loadData,
-      color: AppTheme.primary,
+      color: AppTheme.navy,
       backgroundColor: Colors.white,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),

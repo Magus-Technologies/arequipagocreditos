@@ -60,7 +60,7 @@ class BeneficiosContentStates extends StatelessWidget {
             onPressed: () => provider.retry(),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppTheme.primary,
-              foregroundColor: Colors.black87,
+              foregroundColor: AppTheme.navy,
             ),
             child: const Text('Reintentar'),
           ),

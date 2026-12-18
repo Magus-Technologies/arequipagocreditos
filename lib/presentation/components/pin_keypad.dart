@@ -23,7 +23,7 @@ class PinDots extends StatelessWidget {
           height: 16,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: error ? Colors.red : (isFilled ? Colors.black87 : Colors.grey.shade300),
+            color: error ? Colors.red : (isFilled ? AppTheme.navy : Colors.grey.shade300),
           ),
         );
       }),
@@ -64,7 +64,7 @@ class PinKeypad extends StatelessWidget {
                 child: icon ??
                     Text(
                       digit ?? '',
-                      style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w600, color: Colors.black87),
+                      style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w600, color: AppTheme.navy),
                     ),
               ),
             ),

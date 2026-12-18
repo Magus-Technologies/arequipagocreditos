@@ -138,7 +138,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       onRefresh: () async {
                         await authProvider.refreshUserDataFromRemote();
                       },
-                      color: AppTheme.primary,
+                      color: AppTheme.navy,
                       child: SingleChildScrollView(
                         physics: const AlwaysScrollableScrollPhysics(
                           parent: BouncingScrollPhysics(),
@@ -177,7 +177,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                 child: Column(
                                   children: [
                                     CircularProgressIndicator(
-                                      valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primary),
+                                      valueColor: AlwaysStoppedAnimation<Color>(AppTheme.navy),
                                     ),
                                     const SizedBox(height: 16),
                                     Text(

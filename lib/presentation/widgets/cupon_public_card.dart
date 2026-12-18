@@ -115,7 +115,7 @@ class _CuponPublicCardState extends State<CuponPublicCard> {
               child: Text(
                 valorFormateado,
                 style: const TextStyle(
-                  color: Colors.black87,
+                  color: AppTheme.navy,
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
                 ),
@@ -277,6 +277,6 @@ class _CuponPublicCardState extends State<CuponPublicCard> {
   }
 
   List<Color> _getGradientColors() {
-    return [const Color(0xFF1F2937), const Color(0xFF374151)];
+    return [AppTheme.navy, AppTheme.navyClaro];
   }
 }

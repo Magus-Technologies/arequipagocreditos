@@ -260,14 +260,14 @@ class _ConfiguracionAccesoPageState extends State<ConfiguracionAccesoPage> with 
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: IconButton(
-                            icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black87, size: 20),
+                            icon: const Icon(Icons.arrow_back_ios_new, color: AppTheme.navy, size: 20),
                             onPressed: () => Navigator.pop(context),
                           ),
                         ),
                         const SizedBox(width: 12),
                         const Text(
                           'Configuración de acceso',
-                          style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold, color: Colors.black87),
+                          style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold, color: AppTheme.navy),
                         ),
                       ],
                     ),
@@ -374,7 +374,7 @@ class _ConfiguracionAccesoPageState extends State<ConfiguracionAccesoPage> with 
               children: [
                 Text(
                   title,
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.black87),
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppTheme.navy),
                 ),
                 const SizedBox(height: 2),
                 Text(

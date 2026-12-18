@@ -36,7 +36,7 @@ class ConductorRegisterSuccessPage extends StatelessWidget {
 
   static const Color _verde = Color(0xFF22C55E);
   static const Color _verdeTexto = Color(0xFF16A34A);
-  static const Color _navy = Color(0xFF16233C);
+  static const Color _navy = AppTheme.navy;
 
   /// Alto que necesita el diseño a tamaño natural (con el pago de la inscripción la tarjeta es más alta).
   double get _altoBase => _codigoCaja != null || _capturaIzipay || _esYape ? 800 : 700;
@@ -69,7 +69,7 @@ class ConductorRegisterSuccessPage extends StatelessWidget {
                           fontSize: 12 * f,
                           fontStyle: FontStyle.italic,
                           fontWeight: FontWeight.w500,
-                          color: Colors.black87,
+                          color: AppTheme.navy,
                         ),
                       ),
                       const Spacer(flex: 2),
@@ -82,7 +82,7 @@ class ConductorRegisterSuccessPage extends StatelessWidget {
                           fontSize: 25 * f,
                           height: 1.2,
                           fontWeight: FontWeight.bold,
-                          color: Colors.black,
+                          color: AppTheme.navy,
                         ),
                       ),
                       SizedBox(height: 12 * f),
@@ -93,7 +93,7 @@ class ConductorRegisterSuccessPage extends StatelessWidget {
                           fontSize: 14 * f,
                           height: 1.4,
                           fontWeight: FontWeight.w600,
-                          color: Colors.black87,
+                          color: AppTheme.navy,
                         ),
                       ),
                       SizedBox(height: 18 * f),
@@ -291,7 +291,7 @@ class ConductorRegisterSuccessPage extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 14 * f,
                           fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+                          color: AppTheme.navy,
                         ),
                       ),
                     ],
@@ -358,7 +358,7 @@ class ConductorRegisterSuccessPage extends StatelessWidget {
                   SelectableText(
                     codigo,
                     key: const Key('exito_codigo_caja'),
-                    style: TextStyle(fontSize: 22 * f, fontWeight: FontWeight.bold, letterSpacing: 2, color: Colors.black87),
+                    style: TextStyle(fontSize: 22 * f, fontWeight: FontWeight.bold, letterSpacing: 2, color: AppTheme.navy),
                   ),
                   Text(
                     'Vale 24 horas. Págalo en un agente o agencia.',
@@ -367,7 +367,7 @@ class ConductorRegisterSuccessPage extends StatelessWidget {
                 ] else
                   Text(
                     'Captura recibida: la validamos junto con tu solicitud.',
-                    style: TextStyle(fontSize: 13 * f, fontWeight: FontWeight.bold, color: Colors.black87),
+                    style: TextStyle(fontSize: 13 * f, fontWeight: FontWeight.bold, color: AppTheme.navy),
                   ),
               ],
             ),

@@ -3,6 +3,7 @@ import 'package:arequipagocreditos/presentation/providers/financiamiento_provide
 import 'package:arequipagocreditos/presentation/pages/financiamiento_detalle_page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../theme/app_theme.dart';
 
 class FinanciamientoPage extends StatefulWidget {
   final int idConductor;
@@ -209,7 +210,7 @@ class _FinanciamientoPageState extends State<FinanciamientoPage> {
                                   child: Text(
                                     'Grupo: ${financiamiento.grupoFinanciamiento}',
                                     style: const TextStyle(
-                                      color: Colors.black87,
+                                      color: AppTheme.navy,
                                       fontSize: 14,
                                     ),
                                   ),
@@ -227,7 +228,7 @@ class _FinanciamientoPageState extends State<FinanciamientoPage> {
                                     child: Text(
                                       'Producto: ${financiamiento.nombreProducto}',
                                       style: const TextStyle(
-                                        color: Colors.black87,
+                                        color: AppTheme.navy,
                                         fontSize: 14,
                                         fontWeight: FontWeight.w500,
                                       ),
@@ -304,7 +305,7 @@ class _FinanciamientoPageState extends State<FinanciamientoPage> {
                                   child: Text(
                                     'Período: ${financiamiento.fechaInicio} - ${financiamiento.fechaFin}',
                                     style: const TextStyle(
-                                      color: Colors.black87,
+                                      color: AppTheme.navy,
                                       fontSize: 14,
                                     ),
                                   ),
@@ -319,7 +320,7 @@ class _FinanciamientoPageState extends State<FinanciamientoPage> {
                                 Text(
                                   'Cuotas: ${financiamiento.cuotas}',
                                   style: const TextStyle(
-                                    color: Colors.black87,
+                                    color: AppTheme.navy,
                                     fontSize: 14,
                                   ),
                                 ),

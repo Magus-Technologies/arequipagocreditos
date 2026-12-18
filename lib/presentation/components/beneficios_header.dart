@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../domain/entities/beneficio_entity.dart';
+import '../../theme/app_theme.dart';
 
 class BeneficiosHeader extends StatelessWidget {
   final List<BeneficioComercialEntity> beneficiosFiltrados;
@@ -28,7 +29,7 @@ class BeneficiosHeader extends StatelessWidget {
                     ? IconButton(
                         icon: const Icon(
                           Icons.arrow_back_ios_new,
-                          color: Colors.black87,
+                          color: AppTheme.navy,
                           size: 20,
                         ),
                         onPressed: () => Navigator.pop(context),
@@ -42,7 +43,7 @@ class BeneficiosHeader extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    color: AppTheme.navy,
                   ),
                 ),
               ),
@@ -71,7 +72,7 @@ class BeneficiosHeader extends StatelessWidget {
                   ),
                   child: const Icon(
                     Icons.card_giftcard,
-                    color: Colors.black87,
+                    color: AppTheme.navy,
                     size: 24,
                   ),
                 ),
@@ -83,7 +84,7 @@ class BeneficiosHeader extends StatelessWidget {
                       const Text(
                         'Beneficios',
                         style: TextStyle(
-                          color: Colors.black87,
+                          color: AppTheme.navy,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
@@ -92,7 +93,7 @@ class BeneficiosHeader extends StatelessWidget {
                       Text(
                         '${beneficiosFiltrados.where((b) => b.disponible).length} disponibles',
                         style: const TextStyle(
-                          color: Colors.black,
+                          color: AppTheme.navy,
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),

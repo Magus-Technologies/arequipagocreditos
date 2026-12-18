@@ -63,7 +63,7 @@ class _CalificarSheetState extends State<_CalificarSheet> {
               decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
             ),
             const SizedBox(height: 20),
-            Text(widget.titulo, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87)),
+            Text(widget.titulo, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy)),
             const SizedBox(height: 6),
             Text(widget.nombre, style: TextStyle(fontSize: 14, color: Colors.grey.shade600), textAlign: TextAlign.center),
             const SizedBox(height: 24),
@@ -89,7 +89,7 @@ class _CalificarSheetState extends State<_CalificarSheet> {
               _puntuacion == 0 ? 'Toca las estrellas para calificar' : _etiquetasPuntuacion[_puntuacion],
               style: TextStyle(
                 fontSize: 13,
-                color: _puntuacion == 0 ? Colors.grey.shade500 : AppTheme.primary,
+                color: _puntuacion == 0 ? Colors.grey.shade500 : AppTheme.navy,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -102,7 +102,7 @@ class _CalificarSheetState extends State<_CalificarSheet> {
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: AppTheme.primary, width: 2),
+                  borderSide: BorderSide(color: AppTheme.navy, width: 2),
                 ),
               ),
               maxLines: 3,
@@ -123,7 +123,7 @@ class _CalificarSheetState extends State<_CalificarSheet> {
                       },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppTheme.primary,
-                  foregroundColor: Colors.black87,
+                  foregroundColor: AppTheme.navy,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   disabledBackgroundColor: Colors.grey.shade300,

@@ -51,13 +51,13 @@ class TallerCard extends StatelessWidget {
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => const Icon(
                           Icons.home_repair_service,
-                          color: Color(0xFF3B82F6),
+                          color: AppTheme.navy,
                           size: 30,
                         ),
                       )
                     : const Icon(
                         Icons.home_repair_service,
-                        color: Color(0xFF3B82F6),
+                        color: AppTheme.navy,
                         size: 30,
                       ),
               ),
@@ -72,7 +72,7 @@ class TallerCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2937),
+                        color: AppTheme.navy,
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -140,7 +140,7 @@ class TallerCard extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF1F2937),
+                              color: AppTheme.navy,
                             ),
                           ),
                         ),
@@ -177,13 +177,13 @@ class TallerCard extends StatelessWidget {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF3B82F6).withAlpha((0.1 * 255).toInt()),
+                  color: AppTheme.navy.withAlpha((0.1 * 255).toInt()),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(
                   Icons.arrow_forward_ios,
                   size: 14,
-                  color: Color(0xFF3B82F6),
+                  color: AppTheme.navy,
                 ),
               ),
             ],

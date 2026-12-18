@@ -72,6 +72,12 @@ class DocumentosPendientesRemoteDataSource {
     }
   }
 
+  /// Dónde está el archivo de un documento guardado, para verlo o descargarlo (solo responde al dueño).
+  String urlArchivo({required int clienteId, required String nroDocumento, required int documentoId}) =>
+      Uri.parse('${ApiConstants.baseUrl}${ApiConstants.misDocumentosEndpoint}/$documentoId/archivo')
+          .replace(queryParameters: {'idConductor': clienteId.toString(), 'nro_documento': nroDocumento})
+          .toString();
+
   List<Map<String, dynamic>> _lista(Object? valor) =>
       valor is List ? valor.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList() : const [];
 

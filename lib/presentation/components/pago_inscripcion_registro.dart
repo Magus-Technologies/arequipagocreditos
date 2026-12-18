@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../data/models/izipay_models.dart';
 import '../widgets/image_full_screen_view.dart';
 import 'yape_widgets.dart';
+import '../../theme/app_theme.dart';
 
 /// Paso de PAGO del registro de conductor: va después de los documentos y antes de enviar la solicitud.
 ///
@@ -64,7 +65,7 @@ class PagoInscripcionRegistro extends StatelessWidget {
         child: Center(
           child: Column(
             children: [
-              CircularProgressIndicator(color: Colors.black87),
+              CircularProgressIndicator(color: AppTheme.navy),
               SizedBox(height: 14),
               Text('Calculando tu monto de inscripción…', style: TextStyle(color: Colors.black54)),
             ],
@@ -105,7 +106,7 @@ class PagoInscripcionRegistro extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            color: Colors.black,
+            color: AppTheme.navy,
             borderRadius: BorderRadius.circular(18),
           ),
           child: Row(
@@ -124,7 +125,7 @@ class PagoInscripcionRegistro extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 22),
-        const Text('Elige cómo pagar', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17, color: Colors.black)),
+        const Text('Elige cómo pagar', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17, color: AppTheme.navy)),
         const SizedBox(height: 12),
         if (i.cajaDisponible)
           _metodoCard(
@@ -167,7 +168,7 @@ class PagoInscripcionRegistro extends StatelessWidget {
           _nota(
             key: const Key('pago_nota_caja'),
             icono: Icons.schedule_rounded,
-            color: Colors.blue,
+            color: AppTheme.navy,
             texto: 'Tu código de pago vale 24 horas desde que envías la solicitud. Tu solicitud se revisa mientras tanto.',
           ),
         if (metodo == metodoIzipay) _izipay(context, i),
@@ -228,7 +229,7 @@ class PagoInscripcionRegistro extends StatelessWidget {
         const SizedBox(height: 14),
         _nota(
           icono: Icons.info_outline,
-          color: Colors.blue,
+          color: AppTheme.navy,
           texto: 'Escanea el QR con tu app, paga el monto exacto (S/ ${i.monto.toStringAsFixed(2)}) y sube la captura del comprobante.',
         ),
         const SizedBox(height: 14),
@@ -247,7 +248,7 @@ class PagoInscripcionRegistro extends StatelessWidget {
               children: [
                 Icon(
                   captura != null ? Icons.check_circle : Icons.cloud_upload_outlined,
-                  color: captura != null ? Colors.green.shade700 : Colors.black87,
+                  color: captura != null ? Colors.green.shade700 : AppTheme.navy,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -256,7 +257,7 @@ class PagoInscripcionRegistro extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: captura != null ? Colors.green.shade800 : Colors.black87,
+                      color: captura != null ? Colors.green.shade800 : AppTheme.navy,
                     ),
                   ),
                 ),
@@ -273,7 +274,7 @@ class PagoInscripcionRegistro extends StatelessWidget {
           decoration: InputDecoration(
             labelText: 'Número de operación (opcional)',
             labelStyle: const TextStyle(color: Colors.black45),
-            prefixIcon: const Icon(Icons.tag, color: Colors.black87, size: 22),
+            prefixIcon: const Icon(Icons.tag, color: AppTheme.navy, size: 22),
             counterText: '',
             filled: true,
             fillColor: Colors.grey[100],
@@ -302,14 +303,14 @@ class PagoInscripcionRegistro extends StatelessWidget {
         decoration: BoxDecoration(
           color: elegido ? Colors.black.withValues(alpha: 0.04) : Colors.grey[50],
           borderRadius: BorderRadius.circular(15),
-          border: Border.all(color: elegido ? Colors.black : Colors.grey[200]!, width: elegido ? 2 : 1),
+          border: Border.all(color: elegido ? AppTheme.navy : Colors.grey[200]!, width: elegido ? 2 : 1),
         ),
         child: Row(
           children: [
             // Los logos van en una caja del mismo ancho (como en la pantalla de estado de la solicitud) para que los títulos queden alineados.
             logo != null
                 ? SizedBox(width: logoAncho, height: logoAlto, child: Align(alignment: Alignment.centerLeft, child: logo))
-                : Icon(icono, color: elegido ? Colors.black : Colors.black45),
+                : Icon(icono, color: elegido ? AppTheme.navy : Colors.black45),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
@@ -321,7 +322,7 @@ class PagoInscripcionRegistro extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(elegido ? Icons.check_circle : Icons.radio_button_unchecked, color: elegido ? Colors.black : Colors.black26),
+            Icon(elegido ? Icons.check_circle : Icons.radio_button_unchecked, color: elegido ? AppTheme.navy : Colors.black26),
           ],
         ),
       ),
@@ -331,7 +332,7 @@ class PagoInscripcionRegistro extends StatelessWidget {
   Widget _nota({
     Key? key,
     required IconData icono,
-    required MaterialColor color,
+    required Color color,
     required String texto,
     Widget? accion,
   }) {
@@ -340,20 +341,20 @@ class PagoInscripcionRegistro extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: color.shade50,
+        color: color.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.shade200),
+        border: Border.all(color: color.withValues(alpha: 0.18)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icono, size: 18, color: color.shade700),
+          Icon(icono, size: 18, color: color),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(texto, style: TextStyle(fontSize: 13, color: color.shade800)),
+                Text(texto, style: TextStyle(fontSize: 13, color: color)),
                 if (accion != null) accion,
               ],
             ),

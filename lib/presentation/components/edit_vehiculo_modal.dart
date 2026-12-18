@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:arequipagocreditos/presentation/providers/auth_provider.dart';
+import '../../theme/app_theme.dart';
 
 class EditVehiculoModal extends StatefulWidget {
   final Map<String, dynamic>? initialData;
@@ -193,7 +194,7 @@ class _EditVehiculoModalState extends State<EditVehiculoModal> {
 
                   Row(
                     children: [
-                      const CircleAvatar(backgroundColor: Colors.blueAccent, child: Icon(Icons.directions_car, color: Colors.white)),
+                      const CircleAvatar(backgroundColor: AppTheme.navy, child: Icon(Icons.directions_car, color: Colors.white)),
                       const SizedBox(width: 12),
                       Expanded(child: Text('Editar datos del vehículo', style: Theme.of(context).textTheme.titleLarge)),
                       IconButton(

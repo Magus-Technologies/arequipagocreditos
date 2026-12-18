@@ -81,7 +81,7 @@ class _FinanciamientoDetallePageState extends State<FinanciamientoDetallePage> {
                           child: IconButton(
                             icon: const Icon(
                               Icons.arrow_back_ios_new,
-                              color: Colors.black,
+                              color: AppTheme.navy,
                               size: 20,
                             ),
                             onPressed: () => Navigator.pop(context),
@@ -94,7 +94,7 @@ class _FinanciamientoDetallePageState extends State<FinanciamientoDetallePage> {
                             style: TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.bold,
-                              color: Colors.black,
+                              color: AppTheme.navy,
                               shadows: [
                                 Shadow(
                                   color: Colors.black26,
@@ -123,12 +123,12 @@ class _FinanciamientoDetallePageState extends State<FinanciamientoDetallePage> {
                                         height: 20,
                                         child: CircularProgressIndicator(
                                           strokeWidth: 2,
-                                          valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
+                                          valueColor: AlwaysStoppedAnimation<Color>(AppTheme.navy),
                                         ),
                                       )
                                     : const Icon(
                                         Icons.refresh,
-                                        color: Colors.black,
+                                        color: AppTheme.navy,
                                         size: 20,
                                       ),
                                 onPressed: financiamientoProvider.isLoading ? null : _fetchCuotas,
@@ -169,7 +169,7 @@ class _FinanciamientoDetallePageState extends State<FinanciamientoDetallePage> {
                                     const Text(
                                       'Producto:',
                                       style: TextStyle(
-                                        color: Colors.black,
+                                        color: AppTheme.navy,
                                         fontSize: 15,
                                         fontWeight: FontWeight.w500,
                                       ),
@@ -187,7 +187,7 @@ class _FinanciamientoDetallePageState extends State<FinanciamientoDetallePage> {
                                             current!.nombreProducto!,
                                             textAlign: TextAlign.end,
                                             style: const TextStyle(
-                                              color: Colors.black,
+                                              color: AppTheme.navy,
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold,
                                             ),
@@ -205,7 +205,7 @@ class _FinanciamientoDetallePageState extends State<FinanciamientoDetallePage> {
                                   const Text(
                                     'ID Financiamiento:',
                                     style: TextStyle(
-                                      color: Colors.black,
+                                      color: AppTheme.navy,
                                       fontSize: 15,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -219,7 +219,7 @@ class _FinanciamientoDetallePageState extends State<FinanciamientoDetallePage> {
                                     child: Text(
                                       '#${widget.idFinanciamiento}',
                                       style: const TextStyle(
-                                        color: Colors.black,
+                                        color: AppTheme.navy,
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -234,7 +234,7 @@ class _FinanciamientoDetallePageState extends State<FinanciamientoDetallePage> {
                                   const Text(
                                     'Moneda:',
                                     style: TextStyle(
-                                      color: Colors.black,
+                                      color: AppTheme.navy,
                                       fontSize: 15,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -248,7 +248,7 @@ class _FinanciamientoDetallePageState extends State<FinanciamientoDetallePage> {
                                     child: Text(
                                       widget.moneda,
                                       style: const TextStyle(
-                                        color: Colors.black,
+                                        color: AppTheme.navy,
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -263,7 +263,7 @@ class _FinanciamientoDetallePageState extends State<FinanciamientoDetallePage> {
                                   const Text(
                                     'Total Cuotas:',
                                     style: TextStyle(
-                                      color: Colors.black,
+                                      color: AppTheme.navy,
                                       fontSize: 15,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -277,7 +277,7 @@ class _FinanciamientoDetallePageState extends State<FinanciamientoDetallePage> {
                                     child: Text(
                                       '${financiamientoProvider.cuotas.length} cuotas',
                                       style: const TextStyle(
-                                        color: Colors.black,
+                                        color: AppTheme.navy,
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -346,7 +346,7 @@ class _FinanciamientoDetallePageState extends State<FinanciamientoDetallePage> {
                                   label: const Text('Boleta de pago inicial'),
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: Colors.white,
-                                    foregroundColor: AppTheme.primary,
+                                    foregroundColor: AppTheme.navy,
                                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(10),
@@ -492,7 +492,7 @@ class _FinanciamientoDetallePageState extends State<FinanciamientoDetallePage> {
 
     return RefreshIndicator(
       onRefresh: _fetchCuotas,
-      color: AppTheme.primary,
+      color: AppTheme.navy,
       backgroundColor: Colors.white,
       child: ListView.builder(
         padding: const EdgeInsets.all(16),

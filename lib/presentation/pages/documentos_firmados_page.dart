@@ -5,6 +5,7 @@ import '../providers/financiamiento_servicio_provider.dart';
 import '../providers/auth_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../core/constants/api_constants.dart';
+import '../../core/utils/descargar_documento.dart';
 import '../widgets/image_full_screen_view.dart';
 import 'pdf_viewer_page.dart';
 import 'signature/firma_documento_page.dart';
@@ -13,13 +14,20 @@ class DocumentosFirmadosPage extends StatefulWidget {
   /// false cuando esta pantalla vive como pestaña raíz de [MainShellPage].
   final bool showBackButton;
 
-  const DocumentosFirmadosPage({super.key, this.showBackButton = true});
+  /// Solo para pruebas: cómo se bajan y se guardan los documentos.
+  final ObtenerBytes obtener;
+  final GuardarEnElCelular guardar;
+
+  const DocumentosFirmadosPage({super.key, this.showBackButton = true, this.obtener = bajarBytes, this.guardar = guardarEnElCelular});
 
   @override
   State<DocumentosFirmadosPage> createState() => _DocumentosFirmadosPageState();
 }
 
 class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
+  /// Pestaña elegida: «Activos» o «Finalizados».
+  bool _verFinalizados = false;
+
   @override
   void initState() {
     super.initState();
@@ -117,18 +125,27 @@ class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
                         );
                       }
 
+                      final activos = listado.documentos.where((d) => !d.finalizado).toList();
+                      final finalizados = listado.documentos.where((d) => d.finalizado).toList();
+                      final visibles = _verFinalizados ? finalizados : activos;
+
                       return Column(
                         children: [
                           _buildResumen(listado.resumen),
+                          _buildPestanas(activos.length, finalizados.length),
                           Expanded(
-                            child: ListView.builder(
-                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                              itemCount: listado.documentos.length,
-                              itemBuilder: (context, index) {
-                                final doc = listado.documentos[index];
-                                return _buildDocumentCard(doc);
-                              },
-                            ),
+                            child: visibles.isEmpty
+                                ? Center(
+                                    child: Text(
+                                      _verFinalizados ? 'No tienes documentos finalizados' : 'No tienes documentos activos',
+                                      style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
+                                    ),
+                                  )
+                                : ListView.builder(
+                                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                                    itemCount: visibles.length,
+                                    itemBuilder: (context, index) => _buildDocumentCard(visibles[index]),
+                                  ),
                           ),
                         ],
                       );
@@ -157,7 +174,7 @@ class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: IconButton(
-                    icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black87, size: 20),
+                    icon: const Icon(Icons.arrow_back_ios_new, color: AppTheme.navy, size: 20),
                     onPressed: () => Navigator.pop(context),
                   ),
                 )
@@ -170,7 +187,7 @@ class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    color: AppTheme.navy,
                   ),
                 ),
               ),
@@ -196,7 +213,7 @@ class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
                     color: Colors.white.withAlpha((0.5 * 255).toInt()),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(Icons.folder_special, color: Colors.black87, size: 24),
+                  child: const Icon(Icons.folder_special, color: AppTheme.navy, size: 24),
                 ),
                 const SizedBox(width: 16),
                 const Expanded(
@@ -206,7 +223,7 @@ class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
                       Text(
                         'Mis Documentos',
                         style: TextStyle(
-                          color: Colors.black87,
+                          color: AppTheme.navy,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
@@ -241,8 +258,8 @@ class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              const Color(0xFF1F2937),
-              const Color(0xFF374151),
+              AppTheme.navy,
+              AppTheme.navyClaro,
             ],
           ),
           borderRadius: BorderRadius.circular(20),
@@ -285,6 +302,51 @@ class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildPestanas(int activos, int finalizados) {
+    Widget pestana(String texto, IconData icono, bool finalizadosDeEsta) {
+      final elegida = _verFinalizados == finalizadosDeEsta;
+      return Expanded(
+        child: Material(
+          color: elegida ? AppTheme.primary : Colors.grey.shade100,
+          borderRadius: BorderRadius.circular(12),
+          child: InkWell(
+            key: Key(finalizadosDeEsta ? 'docs_tab_finalizados' : 'docs_tab_activos'),
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => setState(() => _verFinalizados = finalizadosDeEsta),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 11),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(icono, size: 17, color: AppTheme.navy),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      texto,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5, color: AppTheme.navy),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      child: Row(
+        children: [
+          pestana('Activos ($activos)', Icons.description_outlined, false),
+          const SizedBox(width: 8),
+          pestana('Finalizados ($finalizados)', Icons.task_alt, true),
+        ],
       ),
     );
   }
@@ -367,7 +429,7 @@ class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
     final bool isAdenda = doc.tipo == 'adenda';
     final bool isDocAdicional = doc.tipo == 'documento_adicional';
     final Color accentColor = isFinanciamiento
-        ? Colors.blue.shade600
+        ? AppTheme.navy
         : isAdenda
             ? Colors.deepPurple.shade400
             : isDocAdicional
@@ -513,7 +575,7 @@ class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
                             icon: const Icon(Icons.image, size: 16),
                             label: const Text('Ver Firma'),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: Colors.black87,
+                              foregroundColor: AppTheme.navy,
                               side: BorderSide(color: Colors.grey.shade300),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                               padding: const EdgeInsets.symmetric(vertical: 10),
@@ -528,7 +590,7 @@ class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
                             icon: const Icon(Icons.draw_outlined, size: 16),
                             label: const Text('Firmar'),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.black87,
+                              backgroundColor: AppTheme.navy,
                               foregroundColor: Colors.white,
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                               padding: const EdgeInsets.symmetric(vertical: 10),
@@ -538,7 +600,8 @@ class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
                       if (pdfUrl != null) ...[
                         const SizedBox(width: 10),
                         Expanded(
-                          child: ElevatedButton.icon(
+                          child: OutlinedButton.icon(
+                            key: Key('doc_ver_${doc.tipo}_${doc.financiamientoId ?? doc.id}'),
                             onPressed: () {
                               Navigator.push(
                                 context,
@@ -550,11 +613,11 @@ class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
                                 ),
                               );
                             },
-                            icon: const Icon(Icons.picture_as_pdf, size: 16),
-                            label: const Text('Descargar PDF'),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppTheme.primary,
-                              foregroundColor: Colors.black87,
+                            icon: const Icon(Icons.visibility_outlined, size: 16),
+                            label: const Text('Ver'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppTheme.navy,
+                              side: BorderSide(color: Colors.grey.shade300),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                               padding: const EdgeInsets.symmetric(vertical: 10),
                             ),
@@ -563,6 +626,29 @@ class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
                       ],
                     ],
                   ),
+                  if (pdfUrl != null) ...[
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        onPressed: () => descargarDocumento(
+                          context,
+                          url: pdfUrl,
+                          nombre: nombreDeArchivo(doc.nombreDocumento, 'pdf'),
+                          obtener: widget.obtener,
+                          guardar: widget.guardar,
+                        ),
+                        icon: const Icon(Icons.download_rounded, size: 16),
+                        label: const Text('Descargar PDF'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppTheme.primary,
+                          foregroundColor: AppTheme.navy,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -587,7 +673,7 @@ class _DocumentosFirmadosPageState extends State<DocumentosFirmadosPage> {
           Expanded(
             child: Text(
               value,
-              style: const TextStyle(fontSize: 13, color: Colors.black87),
+              style: const TextStyle(fontSize: 13, color: AppTheme.navy),
               overflow: TextOverflow.ellipsis,
             ),
           ),

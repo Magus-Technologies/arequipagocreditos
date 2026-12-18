@@ -38,7 +38,7 @@ class CargaDialog extends StatelessWidget {
                 borderRadius: BorderRadius.circular(50),
               ),
               child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primary),
+                valueColor: AlwaysStoppedAnimation<Color>(AppTheme.navy),
                 strokeWidth: 3,
               ),
             ),
@@ -48,7 +48,7 @@ class CargaDialog extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
-                color: Colors.black87,
+                color: AppTheme.navy,
               ),
             ),
             const SizedBox(height: 8),
@@ -108,7 +108,7 @@ class ExitoDialog extends StatelessWidget {
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
-                color: Colors.black87,
+                color: AppTheme.navy,
               ),
             ),
             const SizedBox(height: 12),
@@ -193,7 +193,7 @@ class ErrorDialog extends StatelessWidget {
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
-                color: Colors.black87,
+                color: AppTheme.navy,
               ),
             ),
             const SizedBox(height: 12),

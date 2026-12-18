@@ -99,7 +99,7 @@ class WelcomePage extends StatelessWidget {
                         );
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.black,
+                        backgroundColor: AppTheme.navy,
                         foregroundColor: Colors.white,
                         elevation: 2,
                         shape: RoundedRectangleBorder(
@@ -124,7 +124,7 @@ class WelcomePage extends StatelessWidget {
                       onPressed: () => _abrirIniciarSesion(context),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.white,
-                        foregroundColor: Colors.black,
+                        foregroundColor: AppTheme.navy,
                         elevation: 2,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -162,14 +162,14 @@ class WelcomePage extends StatelessWidget {
                           icon: const Icon(
                             Icons.assignment_outlined,
                             size: 18,
-                            color: Colors.black87,
+                            color: AppTheme.navy,
                           ),
                           label: const Text(
                             'Ver estado de mi solicitud',
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
-                              color: Colors.black87,
+                              color: AppTheme.navy,
                               decoration: TextDecoration.underline,
                             ),
                           ),

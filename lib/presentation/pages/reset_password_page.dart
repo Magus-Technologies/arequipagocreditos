@@ -147,7 +147,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppTheme.primary,
-                foregroundColor: Colors.black87,
+                foregroundColor: AppTheme.navy,
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -204,7 +204,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                               child: IconButton(
                                 icon: const Icon(
                                   Icons.arrow_back_ios_new,
-                                  color: Colors.black87,
+                                  color: AppTheme.navy,
                                   size: 20,
                                 ),
                                 onPressed: () => Navigator.pop(context),
@@ -217,7 +217,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                                 style: TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.black87,
+                                  color: AppTheme.navy,
                                 ),
                               ),
                             ),
@@ -237,7 +237,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                               const Icon(
                                 Icons.lock_reset,
                                 size: 48,
-                                color: Colors.black87,
+                                color: AppTheme.navy,
                               ),
                               const SizedBox(height: 12),
                               const Text(
@@ -245,7 +245,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.black87,
+                                  color: AppTheme.navy,
                                 ),
                               ),
                               const SizedBox(height: 8),
@@ -253,7 +253,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                                 'DNI: ${widget.dni}',
                                 style: const TextStyle(
                                   fontSize: 14,
-                                  color: Colors.black87,
+                                  color: AppTheme.navy,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -368,9 +368,9 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.blue.shade50,
+                color: AppTheme.navy.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.blue.shade200),
+                border: Border.all(color: AppTheme.navy.withValues(alpha: 0.18)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -379,7 +379,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                     children: [
                       Icon(
                         Icons.security,
-                        color: Colors.blue.shade600,
+                        color: AppTheme.navy,
                         size: 20,
                       ),
                       const SizedBox(width: 8),
@@ -387,7 +387,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                         'Requisitos de contraseña',
                         style: TextStyle(
                           fontSize: 14,
-                          color: Colors.blue.shade700,
+                          color: AppTheme.navy,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -409,7 +409,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
               child: ElevatedButton(
                 onPressed: _isLoading ? null : _resetPassword,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black87,
+                  backgroundColor: AppTheme.navy,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -460,14 +460,14 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
           Icon(
             Icons.check_circle_outline,
             size: 16,
-            color: Colors.blue.shade600,
+            color: AppTheme.navy,
           ),
           const SizedBox(width: 8),
           Text(
             tip,
             style: TextStyle(
               fontSize: 12,
-              color: Colors.blue.shade600,
+              color: AppTheme.navy,
             ),
           ),
         ],

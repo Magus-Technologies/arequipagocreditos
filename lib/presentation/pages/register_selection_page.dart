@@ -24,7 +24,7 @@ class RegisterSelectionPage extends StatelessWidget {
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(
                     Icons.arrow_back_ios_new,
-                    color: Colors.black87,
+                    color: AppTheme.navy,
                     size: 20,
                   ),
                 ),
@@ -52,7 +52,7 @@ class RegisterSelectionPage extends StatelessWidget {
               //       );
               //     },
               //     style: ElevatedButton.styleFrom(
-              //       backgroundColor: Colors.black,
+              //       backgroundColor: AppTheme.navy,
               //       foregroundColor: Colors.white,
               //       elevation: 2,
               //       shape: RoundedRectangleBorder(
@@ -84,7 +84,7 @@ class RegisterSelectionPage extends StatelessWidget {
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
-                    foregroundColor: Colors.black,
+                    foregroundColor: AppTheme.navy,
                     elevation: 2,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),

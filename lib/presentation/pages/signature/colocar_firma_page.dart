@@ -146,10 +146,10 @@ class _ColocarFirmaPageState extends State<ColocarFirmaPage> {
       appBar: AppBar(
         title: const Text(
           'Coloca tu firma',
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 18),
+          style: TextStyle(color: AppTheme.navy, fontWeight: FontWeight.bold, fontSize: 18),
         ),
         backgroundColor: AppTheme.primary,
-        foregroundColor: Colors.black,
+        foregroundColor: AppTheme.navy,
         elevation: 0,
         centerTitle: true,
       ),
@@ -181,18 +181,18 @@ class _ColocarFirmaPageState extends State<ColocarFirmaPage> {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.blue.withAlpha((0.05 * 255).toInt()),
+          color: AppTheme.navy.withAlpha((0.05 * 255).toInt()),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.blue.withAlpha((0.1 * 255).toInt())),
+          border: Border.all(color: AppTheme.navy.withAlpha((0.1 * 255).toInt())),
         ),
         child: Row(
           children: [
-            const Icon(Icons.open_with, color: Colors.blue, size: 20),
+            const Icon(Icons.open_with, color: AppTheme.navy, size: 20),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
                 'Arrastra tu firma hasta la línea donde corresponde. Puedes cambiar de página y de tamaño.',
-                style: TextStyle(fontSize: 12, color: Colors.blue.shade800, height: 1.4),
+                style: TextStyle(fontSize: 12, color: AppTheme.navy, height: 1.4),
               ),
             ),
           ],
@@ -295,7 +295,7 @@ class _ColocarFirmaPageState extends State<ColocarFirmaPage> {
                         _ajustar(pagina);
                       }),
                       child: DecoratedBox(
-                        decoration: BoxDecoration(border: Border.all(color: Colors.blue, width: 1.5)),
+                        decoration: BoxDecoration(border: Border.all(color: AppTheme.navy, width: 1.5)),
                         child: ColorFiltered(
                           colorFilter: ColocarFirmaPage.blancoTransparente,
                           child: Image.memory(widget.firmaPng, fit: BoxFit.fill),
@@ -324,7 +324,7 @@ class _ColocarFirmaPageState extends State<ColocarFirmaPage> {
               value: _ancho.clamp(ColocarFirmaPage.anchoMinimo, ColocarFirmaPage.anchoMaximo).toDouble(),
               min: ColocarFirmaPage.anchoMinimo,
               max: ColocarFirmaPage.anchoMaximo,
-              activeColor: Colors.black,
+              activeColor: AppTheme.navy,
               onChanged: (v) => setState(() {
                 _ancho = v;
                 final pagina = _paginas[_pagina];
@@ -348,7 +348,7 @@ class _ColocarFirmaPageState extends State<ColocarFirmaPage> {
           key: const Key('colocar_firma_confirmar'),
           onPressed: habilitado ? _confirmar : null,
           style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.black,
+            backgroundColor: AppTheme.navy,
             foregroundColor: Colors.white,
             disabledBackgroundColor: Colors.grey.shade300,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),

@@ -1,5 +1,6 @@
 import 'package:arequipagocreditos/data/models/conductor_model.dart';
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 
 class ProfileInfo extends StatelessWidget {
   final ConductorModel? conductor;
@@ -19,7 +20,7 @@ class ProfileInfo extends StatelessWidget {
           style: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
-            color: Colors.black87,
+            color: AppTheme.navy,
           ),
         ),
         const SizedBox(height: 8),
@@ -73,22 +74,22 @@ class ProfileInfo extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: Colors.blue.shade50,
+          color: AppTheme.navy.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: Colors.blue.shade200),
+          border: Border.all(color: AppTheme.navy.withValues(alpha: 0.18)),
         ),
         child: Column(
           children: [
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.info_outline, color: Colors.blue.shade600, size: 16),
+                Icon(Icons.info_outline, color: AppTheme.navy, size: 16),
                 const SizedBox(width: 6),
                 Text(
                   'Puedes personalizar tu foto',
                   style: TextStyle(
                     fontSize: 12,
-                    color: Colors.blue.shade700,
+                    color: AppTheme.navy,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -99,7 +100,7 @@ class ProfileInfo extends StatelessWidget {
               'Toca el ícono de cámara (solo una vez)',
               style: TextStyle(
                 fontSize: 11,
-                color: Colors.blue.shade600,
+                color: AppTheme.navy,
                 fontStyle: FontStyle.italic,
               ),
             ),

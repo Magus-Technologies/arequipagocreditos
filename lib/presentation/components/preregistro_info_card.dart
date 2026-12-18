@@ -3,6 +3,7 @@ import '../../domain/entities/conductor_entity.dart';
 import 'info_item.dart';
 import 'perfil_seccion_card.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../theme/app_theme.dart';
 
 class PreregistroInfoCard extends StatelessWidget {
   final ConductorEntity? conductor;
@@ -73,19 +74,19 @@ class PreregistroInfoCard extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
                           child: Row(
                             children: [
-                              Icon(_getFileIcon(doc['extension']), size: 18, color: Colors.blue.shade700),
+                              Icon(_getFileIcon(doc['extension']), size: 18, color: AppTheme.navy),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Text(
                                   (doc['tipo_documento'] ?? 'Documento').toString().replaceAll('_', ' ').toUpperCase(),
                                   style: const TextStyle(
                                     fontSize: 13,
-                                    color: Colors.blue, // Azul para indicar que es clickeable
+                                    color: AppTheme.navy, // Azul para indicar que es clickeable
                                     decoration: TextDecoration.underline,
                                   ),
                                 ),
                               ),
-                              const Icon(Icons.download_rounded, size: 18, color: Colors.blue),
+                              const Icon(Icons.download_rounded, size: 18, color: AppTheme.navy),
                             ],
                           ),
                         ),
@@ -112,7 +113,7 @@ class PreregistroInfoCard extends StatelessWidget {
       case 'pendiente':
         return Colors.orange;
       default:
-        return Colors.blue;
+        return AppTheme.navy;
     }
   }
 }

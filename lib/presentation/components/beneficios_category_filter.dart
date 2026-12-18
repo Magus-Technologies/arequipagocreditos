@@ -34,7 +34,7 @@ class BeneficiosCategoryFilter extends StatelessWidget {
               backgroundColor: Colors.grey.shade100,
               selectedColor: AppTheme.primary.withAlpha((0.2 * 255).toInt()),
               labelStyle: TextStyle(
-                color: isSelected ? Colors.black87 : Colors.grey.shade700,
+                color: isSelected ? AppTheme.navy : Colors.grey.shade700,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
               ),
               side: BorderSide(

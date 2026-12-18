@@ -90,6 +90,7 @@ class DocumentoFirmadoModel extends DocumentoFirmadoEntity {
     super.firmado,
     super.firmadoAt,
     required super.origen,
+    super.finalizado,
   });
 
   factory DocumentoFirmadoModel.fromJson(Map<String, dynamic> json) {
@@ -124,6 +125,7 @@ class DocumentoFirmadoModel extends DocumentoFirmadoEntity {
       firmado: json['firmado'] ?? true,
       firmadoAt: DateTime.tryParse(json['firmado_at'] ?? ''),
       origen: json['origen'] ?? '',
+      finalizado: json['finalizado'] == true || json['finalizado'] == 1,
     );
   }
 }

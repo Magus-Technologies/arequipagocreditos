@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 
 class CustomButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -12,7 +13,7 @@ class CustomButton extends StatelessWidget {
     required this.onPressed,
     required this.text,
     this.isLoading = false,
-    this.backgroundColor = Colors.black,
+    this.backgroundColor = AppTheme.navy,
     this.textColor = Colors.white,
   });
 

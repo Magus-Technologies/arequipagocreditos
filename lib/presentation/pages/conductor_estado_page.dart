@@ -139,13 +139,13 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.arrow_back_ios_new, size: 20, color: Colors.black),
+                    icon: const Icon(Icons.arrow_back_ios_new, size: 20, color: AppTheme.navy),
                   ),
                   const Expanded(
                     child: Text(
                       'Estado de tu solicitud',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy),
                     ),
                   ),
                   const SizedBox(width: 48),
@@ -161,14 +161,14 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
                 fontSize: 11,
                 fontStyle: FontStyle.italic,
                 fontWeight: FontWeight.w500,
-                color: Colors.black87,
+                color: AppTheme.navy,
               ),
             ),
             const SizedBox(height: 8),
             Expanded(
               child: RefreshIndicator(
                 onRefresh: _load,
-                color: Colors.black,
+                color: AppTheme.navy,
                 backgroundColor: Colors.white,
                 child: SingleChildScrollView(
                   physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
@@ -187,7 +187,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
     if (_loading) {
       return const Padding(
         padding: EdgeInsets.only(top: 80),
-        child: Center(child: CircularProgressIndicator(color: Colors.black)),
+        child: Center(child: CircularProgressIndicator(color: AppTheme.navy)),
       );
     }
     if (_error != null) {
@@ -199,13 +199,13 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
             Text(
               _error!,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 14, color: Colors.black87),
+              style: const TextStyle(fontSize: 14, color: AppTheme.navy),
             ),
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: _load,
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.black,
+                backgroundColor: AppTheme.navy,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
@@ -303,7 +303,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
             fontSize: 24,
             height: 1.2,
             fontWeight: FontWeight.bold,
-            color: Colors.black,
+            color: AppTheme.navy,
           ),
         ),
         const SizedBox(height: 12),
@@ -314,7 +314,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
             fontSize: 14,
             height: 1.4,
             fontWeight: FontWeight.w600,
-            color: Colors.black87,
+            color: AppTheme.navy,
           ),
         ),
         const SizedBox(height: 22),
@@ -407,7 +407,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+                          color: AppTheme.navy,
                         ),
                       ),
                     ],
@@ -432,7 +432,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
             onPressed: _load,
             icon: const Icon(Icons.refresh_rounded, size: 20),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF16233C),
+              backgroundColor: AppTheme.navy,
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(
@@ -490,7 +490,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
           SelectableText(
             orden.codigo,
             key: const Key('estado_codigo_caja'),
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, letterSpacing: 2, color: Colors.black87),
+            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, letterSpacing: 2, color: AppTheme.navy),
           ),
           Text('Aún no registramos tu pago.', style: TextStyle(fontSize: 11.5, color: Colors.grey.shade700)),
         ],
@@ -511,7 +511,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
             ? 'Captura rechazada${(captura.motivoRechazo ?? '').isNotEmpty ? ': ${captura.motivoRechazo}' : ''}'
             : 'Captura recibida: la validamos junto con tu solicitud.',
         key: const Key('estado_captura'),
-        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black87),
+        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppTheme.navy),
       );
     } else if (yape != null) {
       // Eligió Yape al registrarse (o aún no pagó): la solicitud ya está enviada, falta afiliar su Yape y pagar.
@@ -524,7 +524,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
           Text(
             yape.paso == YapeInscripcionEstadoModel.pasoProcesando ? 'Procesando · ${soles(yape.total)}' : 'Pendiente · ${soles(yape.total)}',
             key: const Key('estado_yape_pendiente'),
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.black87),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppTheme.navy),
           ),
           const SizedBox(height: 6),
           SizedBox(
@@ -575,7 +575,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
             fontSize: 24,
             height: 1.2,
             fontWeight: FontWeight.bold,
-            color: Colors.black,
+            color: AppTheme.navy,
           ),
         ),
         const SizedBox(height: 22),
@@ -591,7 +591,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
                 const SizedBox(height: 8),
                 Text(
                   motivo,
-                  style: const TextStyle(fontSize: 14, color: Colors.black87),
+                  style: const TextStyle(fontSize: 14, color: AppTheme.navy),
                 ),
                 const Divider(height: 24),
               ],
@@ -625,14 +625,14 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
           const Text(
             '¡Tu solicitud\nfue aprobada!',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 24, height: 1.2, fontWeight: FontWeight.bold, color: Colors.black),
+            style: TextStyle(fontSize: 24, height: 1.2, fontWeight: FontWeight.bold, color: AppTheme.navy),
           ),
           const SizedBox(height: 12),
           const Text(
             'Tu pago de inscripción ya está registrado.\nBienvenido a CrediGO.',
             key: Key('estado_aprobado_pagado'),
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 14, height: 1.4, fontWeight: FontWeight.w600, color: Colors.black87),
+            style: TextStyle(fontSize: 14, height: 1.4, fontWeight: FontWeight.w600, color: AppTheme.navy),
           ),
         ],
       );
@@ -650,7 +650,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
             fontSize: 24,
             height: 1.2,
             fontWeight: FontWeight.bold,
-            color: Colors.black,
+            color: AppTheme.navy,
           ),
         ),
         const SizedBox(height: 12),
@@ -661,7 +661,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
             fontSize: 14,
             height: 1.4,
             fontWeight: FontWeight.w600,
-            color: Colors.black87,
+            color: AppTheme.navy,
           ),
         ),
         const SizedBox(height: 24),
@@ -669,7 +669,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
           alignment: Alignment.centerLeft,
           child: Text(
             'Selecciona tu método de pago',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.black),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.navy),
           ),
         ),
         const SizedBox(height: 4),
@@ -753,7 +753,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
             style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
-              color: Colors.black,
+              color: AppTheme.navy,
             ),
           ),
           if (esFinanciado) ...[
@@ -788,7 +788,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.confirmation_number_outlined,
-                  size: 22, color: Colors.black87),
+                  size: 22, color: AppTheme.navy),
             ),
             const SizedBox(width: 12),
             const Expanded(
@@ -856,7 +856,7 @@ class _ConductorEstadoPageState extends State<ConductorEstadoPage> {
           ElevatedButton(
             onPressed: () => Navigator.pop(context, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF16233C),
+              backgroundColor: AppTheme.navy,
               foregroundColor: Colors.white,
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),

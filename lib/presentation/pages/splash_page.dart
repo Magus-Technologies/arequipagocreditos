@@ -117,7 +117,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                                     style: TextStyle(
                                       fontSize: 24,
                                       fontWeight: FontWeight.bold,
-                                      color: Colors.black87,
+                                      color: AppTheme.navy,
                                       letterSpacing: 1.2,
                                     ),
                                   ),
@@ -147,11 +147,11 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                     children: [
                       authProvider.isLoading
                           ? const SpinKitThreeBounce(
-                            color: Colors.black87,
+                            color: AppTheme.navy,
                             size: 30.0,
                           )
                           : const SpinKitWave(
-                            color: Colors.black87,
+                            color: AppTheme.navy,
                             size: 40.0,
                           ),
                       const SizedBox(height: 16),

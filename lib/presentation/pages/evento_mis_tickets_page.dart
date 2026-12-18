@@ -8,6 +8,7 @@ import '../components/evento_widgets.dart';
 import '../providers/evento_provider.dart';
 import 'evento_pago_page.dart';
 import 'evento_terminos_page.dart';
+import '../../theme/app_theme.dart';
 
 /// «Mis tickets»: las compras de la persona, de la más nueva a la más vieja. Es la entrada fija desde el inicio.
 /// Tocar una compra abre su detalle (pagar y subir la captura si está pendiente; ver el estado en los demás casos).
@@ -263,7 +264,7 @@ class _EventoMisTicketsPageState extends State<EventoMisTicketsPage> {
             ElevatedButton(
               onPressed: _cargar,
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.black,
+                backgroundColor: AppTheme.navy,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),

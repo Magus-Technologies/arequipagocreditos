@@ -6,6 +6,7 @@ import 'comercio_detalle_page.dart';
 import '../components/servicios_taller_promociones_dialog.dart';
 import '../providers/comercios_provider.dart';
 import '../providers/auth_provider.dart';
+import '../../theme/app_theme.dart';
 
 const Color _comercioAccent = Color(0xFFC2410C);
 const Color _comercioAccentOscuro = Color(0xFF9A3412);
@@ -216,7 +217,7 @@ class _ComerciosGoPageState extends State<ComerciosGoPage> {
           Expanded(
             child: Text(
               grupo.nombre,
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF1F2937)),
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.navy),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -407,7 +408,7 @@ class _ComerciosGoPageState extends State<ComerciosGoPage> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Filtrar comercios', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1F2937))),
+                const Text('Filtrar comercios', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy)),
                 const SizedBox(height: 4),
                 Text(
                   'Mostrar solo los comercios con servicios para tu vehículo.',

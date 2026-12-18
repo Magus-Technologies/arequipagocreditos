@@ -31,7 +31,7 @@ class MainModules extends StatelessWidget {
         icon: Icons.workspace_premium,
         title: 'Beneficios',
         subtitle: 'Descuentos y promociones',
-        backgroundColor: const Color(0xFF1F2937),
+        backgroundColor: AppTheme.navy,
         iconColor: Colors.white,
         page: const BeneficiosPage(),
       ),
@@ -40,7 +40,7 @@ class MainModules extends StatelessWidget {
         title: 'Cupones',
         subtitle: 'Tus cupones disponibles',
         backgroundColor: AppTheme.primary,
-        iconColor: Colors.black87,
+        iconColor: AppTheme.navy,
         page: const CuponesPage(),
       ),
       if (!esPasajero)
@@ -91,7 +91,7 @@ class MainModules extends StatelessWidget {
                   color: AppTheme.primary.withAlpha((0.1 * 255).toInt()),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Icon(Icons.dashboard, color: AppTheme.primary, size: 20),
+                child: Icon(Icons.dashboard, color: AppTheme.navy, size: 20),
               ),
               const SizedBox(width: 10),
               const Expanded(
@@ -103,7 +103,7 @@ class MainModules extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2937),
+                        color: AppTheme.navy,
                       ),
                     ),
                     Text(
@@ -177,7 +177,7 @@ class _WhatsAppBanner extends StatelessWidget {
                 Text(
                   'Aprovecha tus beneficios exclusivos',
                   style: TextStyle(
-                    color: Color(0xFF1F2937),
+                    color: AppTheme.navy,
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                   ),

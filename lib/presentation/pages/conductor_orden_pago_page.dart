@@ -22,13 +22,13 @@ class ConductorOrdenPagoPage extends StatelessWidget {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.arrow_back_ios_new, size: 20, color: Colors.black),
+                    icon: const Icon(Icons.arrow_back_ios_new, size: 20, color: AppTheme.navy),
                   ),
                   const Expanded(
                     child: Text(
                       'Orden de pago',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy),
                     ),
                   ),
                   const SizedBox(width: 48),
@@ -44,7 +44,7 @@ class ConductorOrdenPagoPage extends StatelessWidget {
                 fontSize: 11,
                 fontStyle: FontStyle.italic,
                 fontWeight: FontWeight.w500,
-                color: Colors.black87,
+                color: AppTheme.navy,
               ),
             ),
             const SizedBox(height: 8),

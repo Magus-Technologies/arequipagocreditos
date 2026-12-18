@@ -153,7 +153,7 @@ class _CuponCardState extends State<CuponCard> {
               child: Text(
                 cupon.valorFormateado,
                 style: const TextStyle(
-                  color: Colors.black87,
+                  color: AppTheme.navy,
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
                 ),
@@ -252,7 +252,7 @@ class _CuponCardState extends State<CuponCard> {
             child: Text(
               cupon.valorFormateado,
               style: const TextStyle(
-                color: Colors.black87,
+                color: AppTheme.navy,
                 fontWeight: FontWeight.bold,
                 fontSize: 14,
               ),
@@ -392,7 +392,7 @@ class _CuponCardState extends State<CuponCard> {
         onPressed: onUsar,
         style: ElevatedButton.styleFrom(
           backgroundColor: AppTheme.primary,
-          foregroundColor: Colors.black87,
+          foregroundColor: AppTheme.navy,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
           ),
@@ -416,7 +416,7 @@ class _CuponCardState extends State<CuponCard> {
         label: const Text('Ver código', style: TextStyle(fontWeight: FontWeight.w600)),
         style: OutlinedButton.styleFrom(
           backgroundColor: AppTheme.primary,
-          foregroundColor: Colors.black87,
+          foregroundColor: AppTheme.navy,
           side: BorderSide.none,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
@@ -426,7 +426,7 @@ class _CuponCardState extends State<CuponCard> {
 
   List<Color> _getGradientColors() {
     // Paleta uniforme y sobria para todas las categorías
-    return [const Color(0xFF1F2937), const Color(0xFF374151)];
+    return [AppTheme.navy, AppTheme.navyClaro];
   }
 
   IconData _getCategoryIcon() {

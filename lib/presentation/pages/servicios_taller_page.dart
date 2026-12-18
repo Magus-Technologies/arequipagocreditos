@@ -125,7 +125,7 @@ class _ServiciosTallerPageState extends State<ServiciosTallerPage> {
                               const SizedBox(height: 16),
                               ElevatedButton(
                                 onPressed: () => provider.loadTalleresAgrupados(),
-                                style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primary, foregroundColor: Colors.black87),
+                                style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primary, foregroundColor: AppTheme.navy),
                                 child: const Text('Reintentar'),
                               ),
                             ],
@@ -198,7 +198,7 @@ class _ServiciosTallerPageState extends State<ServiciosTallerPage> {
                                                   Expanded(
                                                     child: Text(
                                                       grupo.nombre,
-                                                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87),
+                                                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.navy),
                                                     ),
                                                   ),
                                                   Container(
@@ -272,7 +272,7 @@ class _ServiciosTallerPageState extends State<ServiciosTallerPage> {
             labelStyle: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: seleccionado ? Colors.black87 : Colors.grey.shade700,
+              color: seleccionado ? AppTheme.navy : Colors.grey.shade700,
             ),
             backgroundColor: Colors.grey.shade100,
             side: BorderSide(color: seleccionado ? AppTheme.primary : Colors.grey.shade300),
@@ -296,7 +296,7 @@ class _ServiciosTallerPageState extends State<ServiciosTallerPage> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: IconButton(
-                    icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black87, size: 20),
+                    icon: const Icon(Icons.arrow_back_ios_new, color: AppTheme.navy, size: 20),
                     onPressed: () => Navigator.pop(context),
                   ),
                 )
@@ -306,7 +306,7 @@ class _ServiciosTallerPageState extends State<ServiciosTallerPage> {
                 child: Text(
                   'Servicios Taller / Repuestos',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.navy),
                 ),
               ),
               const SizedBox(width: 48),
@@ -328,7 +328,7 @@ class _ServiciosTallerPageState extends State<ServiciosTallerPage> {
                     color: Colors.white.withAlpha((0.5 * 255).toInt()),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(Icons.home_repair_service, color: Colors.black87, size: 24),
+                  child: const Icon(Icons.home_repair_service, color: AppTheme.navy, size: 24),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -340,7 +340,7 @@ class _ServiciosTallerPageState extends State<ServiciosTallerPage> {
                         children: [
                           Text(
                             ciudad != null && ciudad.isNotEmpty ? 'Talleres en $ciudad' : 'Talleres Disponibles',
-                            style: const TextStyle(color: Colors.black87, fontSize: 14, fontWeight: FontWeight.w600),
+                            style: const TextStyle(color: AppTheme.navy, fontSize: 14, fontWeight: FontWeight.w600),
                           ),
                           const SizedBox(height: 4),
                           const Text(

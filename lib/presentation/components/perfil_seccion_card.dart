@@ -50,13 +50,13 @@ class PerfilSeccionCard extends StatelessWidget {
                   color: AppTheme.primary,
                   borderRadius: BorderRadius.circular(9),
                 ),
-                child: Icon(icono, size: 17, color: Colors.black87),
+                child: Icon(icono, size: 17, color: AppTheme.navy),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   titulo,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.black87),
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.navy),
                 ),
               ),
               if (trailing != null) trailing!,

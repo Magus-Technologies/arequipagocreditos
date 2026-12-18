@@ -196,7 +196,7 @@ class _CuponesPageState extends State<CuponesPage> {
                 child: IconButton(
                   icon: const Icon(
                     Icons.arrow_back_ios_new,
-                    color: Colors.black87,
+                    color: AppTheme.navy,
                     size: 20,
                   ),
                   onPressed: () => Navigator.pop(context),
@@ -209,7 +209,7 @@ class _CuponesPageState extends State<CuponesPage> {
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    color: AppTheme.navy,
                   ),
                 ),
               ),
@@ -238,7 +238,7 @@ class _CuponesPageState extends State<CuponesPage> {
                   ),
                   child: const Icon(
                     Icons.local_offer,
-                    color: Colors.black87,
+                    color: AppTheme.navy,
                     size: 24,
                   ),
                 ),
@@ -250,7 +250,7 @@ class _CuponesPageState extends State<CuponesPage> {
                       const Text(
                         'Cupones',
                         style: TextStyle(
-                          color: Colors.black87,
+                          color: AppTheme.navy,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
@@ -259,7 +259,7 @@ class _CuponesPageState extends State<CuponesPage> {
                       Text(
                         '${cuponesFiltrados.where((c) => c.puedeUsarse).length} disponibles',
                         style: const TextStyle(
-                          color: Colors.black,
+                          color: AppTheme.navy,
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
@@ -299,7 +299,7 @@ class _CuponesPageState extends State<CuponesPage> {
               backgroundColor: Colors.grey.shade100,
               selectedColor: AppTheme.primary.withAlpha((0.2 * 255).toInt()),
               labelStyle: TextStyle(
-                color: isSelected ? Colors.black87 : Colors.grey.shade700,
+                color: isSelected ? AppTheme.navy : Colors.grey.shade700,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
               ),
               side: BorderSide(
